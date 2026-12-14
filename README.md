@@ -6,6 +6,8 @@ A tiny call sheet app for a single shoot day. Enter the date, location and gener
 
 Requirements and decisions: [REQUIREMENTS.md](./REQUIREMENTS.md)
 
+**Vision prototype:** `/vision.html` on the same deployment. A clickable mini app showing where this could go: swipe deck, calendar, notes, presence, and a rule-based Ask mode whose one query engine also drives the WhatsApp and MCP previews. Sample data; collaboration is simulated.
+
 ## What it does
 - Edit the shoot day, scenes and cast on three swipeable panes. Every change is saved in the browser.
 - View the call sheet: a slate card with the general call, then Cast and Scenes, each sorted by time.
