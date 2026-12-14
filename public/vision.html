@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Call sheet prototype</title>
-<meta name="claude:search" content="A high fidelity clickable phone prototype of a film call sheet app. See the general call and what is shooting now, swipe scene cards to mark them shot or pushed, browse cast call times, a month calendar, shared notes and an ask box that answers questions like scenes today with a cast member. Warm dark interface with a lime accent, bottom sheets and a floating nav.">
+<title>Clapboard</title>
+<meta name="claude:search" content="Clapboard, a high fidelity clickable phone prototype of a film call sheet app. Set up shoot days, add or paste scenes and cast with call times, swipe scene cards to mark them shot or pushed, view a clean call sheet in time order, plan on a month calendar, keep shared notes and ask questions like scenes today with a cast member. Warm dark interface with a lime accent and bottom sheets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,6 +17,51 @@ button,input{font:inherit;color:inherit;background:none;border:0;padding:0}butto
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:10px}
 svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Inline icons + forms + call sheet view */
+svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mk{width:34px;height:34px;border-radius:11px;background:var(--lime);color:var(--on);display:grid;place-items:center}
+.brand .mk svg.ic{width:18px;height:18px}
+.brand b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--cream);letter-spacing:-.01em}
+.dayb{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:14px;font-weight:500;height:30px}
+.dayb svg.ic{width:16px;height:16px}
+.quick{display:flex;gap:8px;margin-top:22px}
+.plus{width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--on);display:grid;place-items:center;transition:transform .25s var(--spring)}.plus:active{transform:scale(.86)}
+.hd-r{display:flex;align-items:center;gap:8px}
+.form{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld>span{font-size:13px;color:var(--mute);font-weight:500}
+.fld input,.fld textarea,.fld select{width:100%;height:52px;padding:0 16px;border-radius:16px;background:var(--s2);border:1px solid transparent;font-size:16px;outline:none;color:var(--ink);transition:border-color .2s;color-scheme:dark;font-family:var(--sans)}
+.fld textarea{height:150px;padding:14px 16px;resize:none;line-height:1.5}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--line2);background:var(--s3)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.segc{display:flex;padding:4px;border-radius:16px;background:var(--s2)}
+.segc button{flex:1;height:44px;border-radius:12px;color:var(--mute);font-weight:600;font-size:14px;transition:all .25s var(--spring)}
+.segc button.on{background:var(--cream);color:var(--on)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;background:var(--s2);color:var(--mute);font-weight:600;font-size:14px;transition:all .2s var(--spring)}
+.pick button.on{background:var(--cream);color:var(--on)}
+.err{color:var(--red);font-size:13px;min-height:1px}
+.del{height:52px;border-radius:16px;color:var(--red);font-weight:600;width:100%;margin-top:6px}
+.shd{display:flex;align-items:center;justify-content:space-between}
+.shd h2{margin:0!important}
+.icb{width:40px;height:40px;border-radius:50%;background:var(--s2);display:grid;place-items:center;color:var(--ink)}
+.cs-hero{padding:24px;border-radius:30px;background:var(--s1);margin-top:6px}
+.cs-hero .display{font-size:88px;margin-top:4px}
+.cs-sec{font-family:var(--serif);font-size:26px;color:var(--cream);margin:34px 0 8px}
+.csr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.csr time{font-family:var(--serif);font-size:26px;line-height:1;color:var(--cream)}
+.csr b{display:block;font-weight:600}.csr small{color:var(--mute);font-size:13px}
+.credit{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
+.empty{padding:40px 20px;text-align:center;border-radius:28px;background:var(--s1);margin-top:26px}
+.empty .display{font-size:36px}.empty p{color:var(--mute);margin:8px 0 18px}
+.empty .lb{width:auto;display:inline-flex;padding:0 22px}
+.parsed{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.parsed div{display:flex;gap:12px;padding:10px 14px;border-radius:12px;background:var(--s2);font-size:14px}
+.parsed time{color:var(--lime);font-weight:600;font-variant-numeric:tabular-nums}
+.parsed .bad{color:var(--mute);text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -39,7 +84,7 @@ svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
 </style>
 <div class="stage"><div class="device" id="device">
 <div class="island"></div>
-<div class="status"><span>9:41</span><span><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+<div class="status"><span>9:41</span><span><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8"/></svg><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0M12 19.5h.01M2 8.8a15 15 0 0 1 20 0"/></svg><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></span></div>
 <div class="scroll" id="scroll"><div id="view"></div></div>
 
 <style>
@@ -62,7 +107,7 @@ svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
 .avs{display:flex}.avs .av{margin-left:-8px;box-shadow:0 0 0 2.5px var(--s1)}.avs .av:first-child{margin-left:0}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:0 22px}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:38px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--mute);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,transform .2s var(--spring)}
-.chip:active{transform:scale(.94)}.chip.on{background:var(--cream);color:var(--on)}.chip svg.lucide{width:16px;height:16px}
+.chip:active{transform:scale(.94)}a.chip{text-decoration:none}.chip.on{background:var(--cream);color:var(--on)}.chip svg.lucide{width:16px;height:16px}
 .pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--s3);color:var(--mute)}
 .pill.ok{background:rgba(54,217,138,.14);color:var(--live)}.pill.warn{background:rgba(245,197,66,.14);color:var(--sun)}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--dim)}.dot.shot{background:var(--live)}.dot.pushed{background:var(--sun)}
@@ -71,7 +116,7 @@ svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
 
 <style>
 /* Today */
-.call{font-size:112px;margin-top:6px}
+.call{font-size:112px;margin-top:6px;position:relative;z-index:1;pointer-events:none}
 .loc{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--mute);font-size:15px}.loc svg.lucide{width:17px;height:17px}
 .segs{display:flex;gap:5px;margin-top:30px}.segs i{flex:1;height:6px;border-radius:6px;background:var(--s2);overflow:hidden;position:relative}
 .segs i::after{content:'';position:absolute;inset:0;border-radius:6px;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
@@ -186,13 +231,7 @@ svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
 .nav a.ask{background:var(--lime);color:var(--on);width:56px;height:56px;margin:0 4px}.nav a.ask.on{box-shadow:0 0 0 4px rgba(227,248,83,.2)}
 .nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-<nav class="nav" id="nav">
- <a href="#today"><i data-lucide="sun"></i><span>Today</span></a>
- <a href="#scenes"><i data-lucide="layers"></i><span>Scenes</span></a>
- <a href="#ask" class="ask"><i data-lucide="sparkles"></i><span>Ask</span></a>
- <a href="#cast"><i data-lucide="users"></i><span>Cast</span></a>
- <a href="#plan"><i data-lucide="calendar"></i><span>Calendar</span></a>
-</nav>
+<nav class="nav" id="nav"></nav>
 
 <style>
 /* Bottom sheet + toast */
@@ -236,230 +275,313 @@ svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
 <div class="toast" id="toast" role="status"></div>
 </div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.460.0/lucide.min.js"></script>
 <script>
 {
-/* ---------- Sample data ---------- */
+/* ================= Icons: inline SVG, no CDN ================= */
+const P={
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+ layers:'<path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+ sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ clap:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="m6.2 5.3 3.1 3.9M12.4 3.4l3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',left:'<path d="m15 18-6-6 6-6"/>',up:'<path d="m18 15-6-6-6 6"/>',
+ doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ right:'<path d="M5 12h14M12 5l7 7-7 7"/>',arrowup:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+ undo:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>',circle:'<circle cx="12" cy="12" r="9"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ cards:'<rect x="4" y="8" width="16" height="13" rx="2"/><path d="M6 5h12M8 2h8"/>',
+ chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',plug:'<path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/>',
+ pen:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+ trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+ copy:'<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',
+ paste:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/>',
+ share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>',
+ reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'};
+const ic=(n,s)=>`<svg class="ic" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''} aria-hidden="true">${P[n]||''}</svg>`;
+
+/* ================= Data (sample, editable, saved on this device) ================= */
 const PEOPLE=[{n:'Aswathy',i:'A',c:'#8fb4ff',role:'1st AD',acc:'Can edit',live:1},{n:'Rahul',i:'R',c:'#b5e48c',role:'Producer',acc:'Owner',live:1},{n:'Sneha',i:'S',c:'#f4a6c8',role:'Script supervisor',acc:'Can view',live:0}];
-const CAST=[{id:'nivin',name:'Nivin',role:'Abhi',c:'#f2b880'},{id:'aju',name:'Aju',role:'Shibu',c:'#9ad0c2'},{id:'meera',name:'Meera',role:'Anu',c:'#c3b1e1'},{id:'joju',name:'Joju',role:'Captain',c:'#f6e27f'},{id:'lena',name:'Lena',role:'Amma',c:'#f4a6a6'},{id:'basil',name:'Basil',role:'Tea boy',c:'#a7c7e7'}];
-const DAYS=[{date:'2026-12-21',loc:'Fort Kochi jetty',call:'06:30',calls:{joju:'06:30',nivin:'06:45',aju:'07:15',basil:'09:30',meera:'12:00'}},
- {date:'2026-12-22',loc:'Vypin ferry',call:'05:45',calls:{joju:'05:45',nivin:'06:00',lena:'08:30'}},
- {date:'2026-12-23',loc:'Mattancherry',call:'07:00',calls:{nivin:'07:30',aju:'07:30',meera:'08:00',basil:'10:00'}},
- {date:'2026-12-28',loc:'Studio 2, Kakkanad',call:'09:00',calls:{meera:'09:00',lena:'09:30',nivin:'13:00'}},
- {date:'2026-12-29',loc:'Cherai beach',call:'15:00',calls:{nivin:'15:30',aju:'15:30',meera:'16:00'}}];
-const S=(id,day,time,dur,title,set,ie,dn,pages,cast,status)=>({id,day,time,dur,title,set,ie,dn,pages,cast,status});
-const SCENES=[S('14','2026-12-21','07:30',60,'Abhi waits for the first ferry','Jetty','EXT','Day',1.5,['nivin','joju'],'shot'),
- S('15','2026-12-21','08:45',75,'Shibu arrives late with the tickets','Jetty','EXT','Day',2,['nivin','aju'],'shot'),
- S('21','2026-12-21','10:15',60,'The captain refuses to leave','Ferry deck','EXT','Day',1.25,['joju','aju'],'pending'),
- S('22','2026-12-21','11:30',45,'Tea at the jetty stall','Tea stall','EXT','Day',1,['nivin','aju','basil'],'pending'),
- S('30','2026-12-21','13:30',90,'Anu reads the letter','Waiting room','INT','Day',2.5,['meera','nivin'],'pending'),
- S('31','2026-12-21','16:00',60,'Rain stops the ferry','Jetty','EXT','Day',1,['nivin','aju','joju'],'pending'),
- S('8','2026-12-22','06:15',90,'Dawn crossing','Ferry deck','EXT','Day',2,['nivin','joju'],'pending'),
- S('9','2026-12-22','09:00',60,'Amma calls from the shore','Shore','EXT','Day',1,['lena','nivin'],'pending'),
- S('40','2026-12-23','08:00',90,'Chase through the spice market','Market lane','EXT','Day',3,['nivin','aju'],'pending'),
- S('41','2026-12-23','10:30',60,'Anu waits at the corner','Corner shop','EXT','Day',1,['meera'],'pending'),
- S('42','2026-12-23','12:00',45,'The last glass of tea','Tea stall','EXT','Day',.75,['basil','aju'],'pending'),
- S('50','2026-12-28','09:30',120,'Kitchen argument','Kitchen','INT','Night',3,['meera','lena'],'pending'),
- S('51','2026-12-28','13:30',90,'Abhi comes home','Hall','INT','Night',2,['nivin','lena','meera'],'pending'),
- S('60','2026-12-29','17:30',60,'Sunset walk','Beach','EXT','Night',1.5,['nivin','meera'],'pending'),
- S('61','2026-12-29','18:45',45,'Shibu lights the lamp','Beach shack','EXT','Night',1,['aju','nivin'],'pending')];
-const DEMO='2026-12-21',NOW='10:40';
+const COLORS=['#f2b880','#9ad0c2','#c3b1e1','#f6e27f','#f4a6a6','#a7c7e7','#b5e48c','#f4a6c8','#ffd6a5','#cdb4db'];
+const uid=()=>Math.random().toString(36).slice(2,9);
+function seed(){
+ const cast=[['nivin','Nivin','Abhi'],['aju','Aju','Shibu'],['meera','Meera','Anu'],['joju','Joju','Captain'],['lena','Lena','Amma'],['basil','Basil','Tea boy']].map(([id,name,role],i)=>({id,name,role,c:COLORS[i]}));
+ const days=[['d1','2026-12-21','Fort Kochi jetty','06:30',{joju:'06:30',nivin:'06:45',aju:'07:15',basil:'09:30',meera:'12:00'}],['d2','2026-12-22','Vypin ferry','05:45',{joju:'05:45',nivin:'06:00',lena:'08:30'}],['d3','2026-12-23','Mattancherry','07:00',{nivin:'07:30',aju:'07:30',meera:'08:00',basil:'10:00'}],['d4','2026-12-28','Studio 2, Kakkanad','09:00',{meera:'09:00',lena:'09:30',nivin:'13:00'}],['d5','2026-12-29','Cherai beach','15:00',{nivin:'15:30',aju:'15:30',meera:'16:00'}]].map(([id,date,loc,call,calls])=>({id,date,loc,call,calls}));
+ const S=(no,day,time,dur,title,set,ie,dn,cast,status)=>({uid:uid(),no,day,time,dur,title,set,ie,dn,cast,status});
+ const scenes=[S('14','d1','07:30',60,'Abhi waits for the first ferry','Jetty','EXT','Day',['nivin','joju'],'shot'),S('15','d1','08:45',75,'Shibu arrives late with the tickets','Jetty','EXT','Day',['nivin','aju'],'shot'),S('21','d1','10:15',60,'The captain refuses to leave','Ferry deck','EXT','Day',['joju','aju'],'pending'),S('22','d1','11:30',45,'Tea at the jetty stall','Tea stall','EXT','Day',['nivin','aju','basil'],'pending'),S('30','d1','13:30',90,'Anu reads the letter','Waiting room','INT','Day',['meera','nivin'],'pending'),S('31','d1','16:00',60,'Rain stops the ferry','Jetty','EXT','Day',['nivin','aju','joju'],'pending'),
+  S('8','d2','06:15',90,'Dawn crossing','Ferry deck','EXT','Day',['nivin','joju'],'pending'),S('9','d2','09:00',60,'Amma calls from the shore','Shore','EXT','Day',['lena','nivin'],'pending'),S('40','d3','08:00',90,'Chase through the spice market','Market lane','EXT','Day',['nivin','aju'],'pending'),S('41','d3','10:30',60,'Anu waits at the corner','Corner shop','EXT','Day',['meera'],'pending'),S('42','d3','12:00',45,'The last glass of tea','Tea stall','EXT','Day',['basil','aju'],'pending'),S('50','d4','09:30',120,'Kitchen argument','Kitchen','INT','Night',['meera','lena'],'pending'),S('51','d4','13:30',90,'Abhi comes home','Hall','INT','Night',['nivin','lena','meera'],'pending'),S('60','d5','17:30',60,'Sunset walk','Beach','EXT','Night',['nivin','meera'],'pending'),S('61','d5','18:45',45,'Shibu lights the lamp','Beach shack','EXT','Night',['aju','nivin'],'pending')];
+ const notes=[{t:'h1',x:'Day 1 notes'},{t:'p',x:'Light drops fast after 4 on the jetty. Rain rig ready from lunch.'},{t:'h2',x:'Before call'},{t:'todo',x:'Confirm ferry timings with the port',d:1},{t:'todo',x:'Continuity photos for @Nivin, 14 to 15',d:0},{t:'todo',x:'@Aju needs the ticket prop',d:0},{t:'h2',x:'Open'},{t:'li',x:'Can @Joju stay past 6 for pickups?'}];
+ return{cast,days,scenes,notes}}
+const KEY='clapboard:v1';
+let D=seed();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.days)&&s.days.length)D=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const DEMO='d1',NOW='10:40';
+const st={day:D.days[0].id,mode:'deck',f:{cast:[],ie:'',dn:'',status:''},cal:D.days[0].date,chat:[],undo:[]};
 
-/* ---------- State ---------- */
-const KEY='callsheet-proto:v2';
-const st={day:DEMO,mode:'deck',f:{cast:[],ie:'',dn:'',status:''},cal:DEMO,chat:[],undo:[]};
-let notes=[{t:'h1',x:'Day 1 notes'},{t:'p',x:'Light drops fast after 4 on the jetty. Rain rig ready from lunch.'},{t:'h2',x:'Before call'},{t:'todo',x:'Confirm ferry timings with the port',d:1},{t:'todo',x:'Continuity photos for @Nivin, 14 to 15',d:0},{t:'todo',x:'@Aju needs the ticket prop',d:0},{t:'h2',x:'Open'},{t:'li',x:'Can @Joju stay past 6 for pickups?'}];
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){(s.st||[]).forEach(([id,v])=>{const x=SCENES.find(y=>y.id===id);if(x)x.status=v});if(Array.isArray(s.notes))notes=s.notes}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st:SCENES.map(s=>[s.id,s.status]),notes}))}catch(e){}};
-
-/* ---------- Helpers ---------- */
+/* ================= Helpers ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cast=id=>CAST.find(c=>c.id===id),day=d=>DAYS.find(x=>x.date===d);
-const dt=d=>new Date(d+'T00:00:00');
-const fd=(d,o={weekday:'short',day:'numeric',month:'short'})=>dt(d).toLocaleDateString('en-GB',o);
-const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
-const addM=(t,m)=>{const x=mins(t)+m;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
-const av=(c,s=28)=>`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.38)}px;background:${c.c}">${esc(c.name[0])}</span>`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cast=id=>D.cast.find(c=>c.id===id)||{id,name:'?',role:'',c:'#666'};
+const day=id=>D.days.find(d=>d.id===id);
+const dayByDate=iso=>D.days.find(d=>d.date===iso);
+const sortedDays=()=>[...D.days].sort((a,b)=>a.date.localeCompare(b.date));
+const dayNo=id=>sortedDays().findIndex(d=>d.id===id)+1;
+const dt=d=>new Date((d||'2026-12-21')+'T00:00:00');
+const fd=(d,o={weekday:'short',day:'numeric',month:'short'})=>d?dt(d).toLocaleDateString('en-GB',o):'No date';
+const mins=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return h*60+m};
+const addM=(t,m)=>{const x=mins(t)+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+const av=(c,s=28)=>`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.38)}px;background:${c.c}">${esc((c.name||'?')[0])}</span>`;
 const avs=(ids,s=28)=>`<span class="avs">${ids.map(id=>av(cast(id),s)).join('')}</span>`;
-const scenesOf=d=>SCENES.filter(s=>s.day===d).sort((a,b)=>a.time.localeCompare(b.time));
-const dayNo=d=>DAYS.findIndex(x=>x.date===d)+1;
-const mentions=x=>esc(x).replace(/@(\w+)/g,(m,n)=>CAST.some(c=>c.name.toLowerCase()===n.toLowerCase())?`<span class="mn">${m}</span>`:m);
-const icons=()=>window.lucide&&lucide.createIcons();
+const scenesOf=id=>D.scenes.filter(s=>s.day===id).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+const scene=u=>D.scenes.find(s=>s.uid===u);
+const mentions=x=>esc(x).replace(/@(\w+)/g,(m,n)=>D.cast.some(c=>c.name.toLowerCase()===n.toLowerCase())?`<span class="mn">${m}</span>`:m);
 
-/* ---------- Query engine: rules, no AI. Shared by Ask, WhatsApp and MCP. ---------- */
-function parse(q){const t=' '+q.toLowerCase()+' ',o={cast:[],dates:[],ie:'',dn:'',status:'',intent:'scenes'};
- for(const m of q.matchAll(/@(\w+)/g)){const c=CAST.find(c=>c.name.toLowerCase().startsWith(m[1].toLowerCase()));if(c&&!o.cast.includes(c.id))o.cast.push(c.id)}
- if(/\btoday\b/.test(t))o.dates.push(DEMO);
- if(/\btomorrow\b/.test(t))o.dates.push(DAYS[dayNo(DEMO)].date);
- const n=t.match(/\bday\s*(\d)\b/);if(n&&DAYS[+n[1]-1])o.dates.push(DAYS[+n[1]-1].date);
- for(const m of t.matchAll(/\b(\d{1,2})(?:st|nd|rd|th)?\s*dec\w*|\bdec\w*\s*(\d{1,2})\b/g)){const d='2026-12-'+String(m[1]||m[2]).padStart(2,'0');if(day(d))o.dates.push(d)}
- if(/\b(int|interior|inside)\b/.test(t))o.ie='INT';if(/\b(ext|exterior|outside)\b/.test(t))o.ie='EXT';
- if(/\bnight\b/.test(t))o.dn='Night';
+/* ================= Paste parser (same rules as the submitted app) ================= */
+const TIME_RE=/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?(?![\w:])/gi;
+function hhmm(h,m,mer){mer=mer?.toLowerCase().replace(/\./g,'');if(mer){if(h<1||h>12)return null;if(mer==='pm'&&h!==12)h+=12;if(mer==='am'&&h===12)h=0}if(h>23||m>59)return null;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+function parseLine(line){let time=null,rest=line;for(const m of line.matchAll(TIME_RE)){if(!m[2]&&!m[3])continue;const t=hhmm(+m[1],+(m[2]||0),m[3]);if(t){time=t;rest=line.slice(0,m.index)+' '+line.slice(m.index+m[0].length);break}}
+ if(!time)return null;const tidy=s=>s.replace(/\s*\|\s*/g,' ').replace(/\s{2,}/g,' ').replace(/^[\s,.:;\-|]+|[\s,.:;\-|]+$/g,'').trim();rest=tidy(rest);
+ let m=rest.match(/^\s*(?:sc(?:ene)?\.?\s*|#\s*)?(\d{1,3}[A-Z]?)(?=[\s.):|,\-]|$)[.):|,\-]?/i),no,desc;
+ if(m){no=m[1].toUpperCase();desc=rest.slice(m[0].length)}else{m=rest.match(/\b(?:sc(?:ene)?\.?\s*|#)(\d{1,3}[A-Z]?)\b/i);if(!m)return null;no=m[1].toUpperCase();desc=rest.slice(0,m.index)+' '+rest.slice(m.index+m[0].length)}
+ desc=tidy(desc);const ie=/\bint\b/i.test(desc)?'INT':'EXT',dn=/\bnight\b/i.test(desc)?'Night':'Day';
+ return{no,time,title:desc||'Untitled scene',ie,dn}}
+
+/* ================= Query engine: rules, no AI ================= */
+function parse(q){const t=' '+q.toLowerCase()+' ',o={cast:[],days:[],ie:'',dn:'',status:'',intent:'scenes'},sd=sortedDays();
+ for(const m of q.matchAll(/@(\w+)/g)){const c=D.cast.find(c=>c.name.toLowerCase().startsWith(m[1].toLowerCase()));if(c&&!o.cast.includes(c.id))o.cast.push(c.id)}
+ if(/\btoday\b/.test(t))o.days.push(DEMO);
+ if(/\btomorrow\b/.test(t)){const i=sd.findIndex(d=>d.id===DEMO);if(sd[i+1])o.days.push(sd[i+1].id)}
+ const n=t.match(/\bday\s*(\d+)\b/);if(n&&sd[+n[1]-1])o.days.push(sd[+n[1]-1].id);
+ for(const m of t.matchAll(/\b(\d{1,2})(?:st|nd|rd|th)?\s*dec\w*|\bdec\w*\s*(\d{1,2})\b/g)){const d=dayByDate('2026-12-'+String(m[1]||m[2]).padStart(2,'0'));if(d)o.days.push(d.id)}
+ if(/\b(int|interior|inside)\b/.test(t))o.ie='INT';if(/\b(ext|exterior|outside)\b/.test(t))o.ie='EXT';if(/\bnight\b/.test(t))o.dn='Night';
  if(/\b(shot|done|wrapped)\b/.test(t))o.status='shot';if(/\b(pending|left|remaining)\b/.test(t))o.status='pending';if(/\b(pushed|moved)\b/.test(t))o.status='pushed';
  if(/\b(call|when|arrive)\b/.test(t)&&o.cast.length)o.intent='calls';else if(/\bnext\b/.test(t))o.intent='next';
- o.dates=[...new Set(o.dates)];return o}
+ o.days=[...new Set(o.days)];return o}
 function run(p){
- if(p.intent==='calls'){const ds=p.dates.length?p.dates:[DEMO];return{kind:'calls',items:ds.flatMap(d=>p.cast.map(id=>({d,c:cast(id),t:day(d).calls[id]})))}}
- let l=SCENES.filter(s=>(!p.dates.length||p.dates.includes(s.day))&&p.cast.every(id=>s.cast.includes(id))&&(!p.ie||s.ie===p.ie)&&(!p.dn||s.dn===p.dn)&&(!p.status||s.status===p.status)).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time));
- if(p.intent==='next')l=l.filter(s=>s.status==='pending'&&(s.day>DEMO||s.time>=NOW)).slice(0,1);
+ if(p.intent==='calls'){const ds=p.days.length?p.days:[DEMO];return{kind:'calls',items:ds.flatMap(d=>p.cast.map(id=>({d,c:cast(id),t:day(d).calls[id]})))}}
+ let l=D.scenes.filter(s=>(!p.days.length||p.days.includes(s.day))&&p.cast.every(id=>s.cast.includes(id))&&(!p.ie||s.ie===p.ie)&&(!p.dn||s.dn===p.dn)&&(!p.status||s.status===p.status)).sort((a,b)=>(day(a.day).date+a.time).localeCompare(day(b.day).date+b.time));
+ if(p.intent==='next')l=l.filter(s=>s.status==='pending'&&(day(s.day).date>day(DEMO).date||(s.day===DEMO&&s.time>=NOW))).slice(0,1);
  return{kind:'scenes',items:l}}
-function chips(p){return[...p.dates.map(d=>fd(d,{day:'numeric',month:'short'})),...p.cast.map(id=>cast(id).name),p.ie,p.dn,p.status&&{shot:'Shot',pending:'To shoot',pushed:'Pushed'}[p.status],p.intent==='calls'&&'Call times',p.intent==='next'&&'Next'].filter(Boolean)}
+const chips=p=>[...p.days.map(d=>fd(day(d).date,{day:'numeric',month:'short'})),...p.cast.map(id=>cast(id).name),p.ie,p.dn,p.status&&{shot:'Shot',pending:'To shoot',pushed:'Pushed'}[p.status],p.intent==='calls'&&'Call times',p.intent==='next'&&'Next'].filter(Boolean);
 function whatsapp(q){const p=parse(q),r=run(p),h='*'+(chips(p).join(', ')||'All scenes')+'*';
- if(r.kind==='calls')return h+'\n'+r.items.map(i=>`${i.c.name}: ${i.t?i.t:'off'}, ${day(i.d).loc}`).join('\n');
- return r.items.length?h+'\n'+r.items.map(s=>`Sc ${s.id}  ${s.time}  ${s.set}\n${s.title}`).join('\n\n'):h+'\nNothing matches.'}
+ if(r.kind==='calls')return h+'\n'+r.items.map(i=>`${i.c.name}: ${i.t||'off'}, ${day(i.d).loc}`).join('\n');
+ return r.items.length?h+'\n'+r.items.map(s=>`Sc ${s.no}  ${s.time}  ${s.set}\n${s.title}`).join('\n\n'):h+'\nNothing matches.'}
 
-/* ---------- Sheet + toast ---------- */
+/* ================= Sheet + toast ================= */
 const sheet=$('#sheet'),scrim=$('#scrim');
-function open(html){$('#sb').innerHTML=html;sheet.classList.add('on');scrim.classList.add('on');sheet.scrollTop=0;icons()}
+function open(html){$('#sb').innerHTML=html;sheet.classList.add('on');scrim.classList.add('on');sheet.scrollTop=0}
 function close(){sheet.classList.remove('on');scrim.classList.remove('on')}
 scrim.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 {let y0=null,dy=0;const g=$('#grab');g.onpointerdown=e=>{y0=e.clientY;sheet.classList.add('drag');g.setPointerCapture(e.pointerId)};
  g.onpointermove=e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sheet.style.transform=`translateY(${dy}px)`};
  g.onpointerup=()=>{sheet.classList.remove('drag');sheet.style.transform='';if(dy>80)close();y0=null;dy=0}}
 let tt;function toast(html,undo){const t=$('#toast');t.innerHTML=html+(undo?'<button id="ub">Undo</button>':'');t.classList.add('on');if(undo)$('#ub').onclick=()=>{undo();t.classList.remove('on')};clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
-function setSt(id,v,by){const s=SCENES.find(x=>x.id===id),prev=s.status;s.status=v;save();render(false);
- const w={shot:'shot',pending:'back to shoot',pushed:'pushed'}[v];
- by?toast(`${av({name:by.n,c:by.c})}${esc(by.n)} marked Sc ${id} ${w}`):toast(`<span style="padding-left:6px">Sc ${id} ${w}</span>`,()=>{s.status=prev;save();render(false)})}
+const say=m=>toast(`<span style="padding:0 8px">${esc(m)}</span>`);
+function setSt(u,v,by){const s=scene(u),prev=s.status;s.status=v;save();render(false);const w={shot:'shot',pending:'back to shoot',pushed:'pushed'}[v];
+ by?toast(`${av({name:by.n,c:by.c})}${esc(by.n)} marked Sc ${esc(s.no)} ${w}`):toast(`<span style="padding-left:6px">Sc ${esc(s.no)} ${w}</span>`,()=>{s.status=prev;save();render(false)})}
+const sheetHead=(t,act='')=>`<div class="shd"><h2>${t}</h2>${act}</div>`;
 
-function sceneSheet(id){const s=SCENES.find(x=>x.id===id),d=day(s.day);
- open(`<div class="n">${esc(s.id)}</div><h2>${esc(s.title)}</h2>
- <div class="rows"><div class="row"><i data-lucide="clock"></i>${s.time} to ${addM(s.time,s.dur)}<span class="r">${fd(s.day)}</span></div>
- <div class="row"><i data-lucide="map-pin"></i>${esc(s.set)}<span class="r">${s.ie}, ${s.dn}</span></div>
- ${s.cast.map(c=>`<div class="row">${av(cast(c),30)}${esc(cast(c).name)} <span class="r">call ${d.calls[c]||'not set'}</span></div>`).join('')}</div>
- <div class="stseg">${[['shot','check','Shot'],['pending','circle','To shoot'],['pushed','arrow-right','Push']].map(([v,i,l])=>`<button class="${v} ${s.status===v?'on':''}" data-v="${v}"><i data-lucide="${i}"></i>${l}</button>`).join('')}</div>
- <div class="two"><a class="gb" href="#notes"><i data-lucide="notebook-pen"></i>Notes</a><button class="gb" id="askc"><i data-lucide="sparkles"></i>Ask</button></div>`);
- $$('#sb [data-v]').forEach(b=>b.onclick=()=>{setSt(id,b.dataset.v);close()});
- $('#sb a').onclick=close;
- $('#askc').onclick=()=>{close();location.hash='ask';setTimeout(()=>ask(s.cast.map(c=>'@'+cast(c).name).join(' ')+' call '+fd(s.day,{day:'numeric',month:'short'})),60)}}
+/* ----- Scene: detail, add, edit, paste ----- */
+function sceneSheet(u){const s=scene(u),d=day(s.day);
+ open(`<div class="shd"><div class="n">${esc(s.no)}</div><button class="icb" id="ed" aria-label="Edit scene">${ic('pen',18)}</button></div><h2>${esc(s.title)}</h2>
+ <div class="rows"><div class="row">${ic('clock')}${s.time||'No time'}${s.time?' to '+addM(s.time,s.dur||60):''}<span class="r">${fd(d.date)}</span></div>
+ <div class="row">${ic('pin')}${esc(s.set||d.loc)}<span class="r">${s.ie}, ${s.dn}</span></div>
+ ${s.cast.map(c=>`<div class="row">${av(cast(c),30)}${esc(cast(c).name)}<span class="r">call ${d.calls[c]||'not set'}</span></div>`).join('')}</div>
+ <div class="stseg">${[['shot','check','Shot'],['pending','circle','To shoot'],['pushed','right','Push']].map(([v,i,l])=>`<button class="${v} ${s.status===v?'on':''}" data-v="${v}">${ic(i,18)}${l}</button>`).join('')}</div>
+ <div class="two"><a class="gb" href="#notes">${ic('doc',18)}Notes</a><button class="gb" id="askc">${ic('sparkles',18)}Ask</button></div>`);
+ $$('#sb [data-v]').forEach(b=>b.onclick=()=>{setSt(u,b.dataset.v);close()});$('#sb a').onclick=close;$('#ed').onclick=()=>sceneForm(u);
+ $('#askc').onclick=()=>{close();location.hash='ask';setTimeout(()=>ask(s.cast.map(c=>'@'+cast(c).name).join(' ')+' call day '+dayNo(s.day)),60)}}
 
+function sceneForm(u){const s=u?scene(u):{no:'',title:'',time:'',dur:60,set:'',ie:'EXT',dn:'Day',cast:[],day:st.day,status:'pending'},f={...s,cast:[...s.cast]};
+ const draw=()=>{open(`${sheetHead(u?'Edit scene':'New scene',u?'':`<button class="gb" style="height:40px;padding:0 14px" id="pasteBtn">${ic('paste',16)}Paste a list</button>`)}
+ <form class="form" id="sf"><div class="grid2"><label class="fld"><span>Scene number</span><input name="no" value="${esc(f.no)}" placeholder="12A"></label><label class="fld"><span>Time</span><input name="time" type="time" value="${esc(f.time)}"></label></div>
+ <label class="fld"><span>Short description</span><input name="title" value="${esc(f.title)}" placeholder="Rooftop chase"></label>
+ <div class="grid2"><label class="fld"><span>Set</span><input name="set" value="${esc(f.set)}" placeholder="Jetty"></label><label class="fld"><span>Length</span><select name="dur">${[30,45,60,90,120].map(m=>`<option value="${m}" ${+f.dur===m?'selected':''}>${m} min</option>`).join('')}</select></label></div>
+ <div class="grid2"><div class="segc">${['INT','EXT'].map(v=>`<button type="button" data-ie="${v}" class="${f.ie===v?'on':''}">${v==='INT'?'Inside':'Outside'}</button>`).join('')}</div><div class="segc">${['Day','Night'].map(v=>`<button type="button" data-dn="${v}" class="${f.dn===v?'on':''}">${v}</button>`).join('')}</div></div>
+ <div class="fld"><span>Cast in this scene</span><div class="pick">${D.cast.map(c=>`<button type="button" data-pc="${c.id}" class="${f.cast.includes(c.id)?'on':''}">${av(c,28)}${esc(c.name)}</button>`).join('')}</div></div>
+ <p class="err" id="er"></p><button class="lb">${u?'Save scene':'Add scene'}</button>${u?`<button type="button" class="del" id="delS">Delete scene</button>`:''}</form>`);
+  const fm=$('#sf'),keep=()=>{for(const k of['no','time','title','set','dur'])f[k]=fm.elements[k].value};
+  $$('[data-ie]').forEach(b=>b.onclick=()=>{keep();f.ie=b.dataset.ie;draw()});$$('[data-dn]').forEach(b=>b.onclick=()=>{keep();f.dn=b.dataset.dn;draw()});
+  $$('[data-pc]').forEach(b=>b.onclick=()=>{keep();const a=f.cast,id=b.dataset.pc;a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);draw()});
+  const pb=$('#pasteBtn');if(pb)pb.onclick=pasteSheet;
+  const dl=$('#delS');if(dl)dl.onclick=()=>{const i=D.scenes.indexOf(scene(u)),old=D.scenes[i];D.scenes.splice(i,1);save();close();render(false);toast(`<span style="padding-left:6px">Sc ${esc(old.no)} deleted</span>`,()=>{D.scenes.splice(i,0,old);save();render(false)})};
+  fm.onsubmit=e=>{e.preventDefault();keep();f.no=f.no.trim().toUpperCase();f.title=f.title.trim();
+   if(!f.no||!f.time||!f.title){$('#er').textContent='Add a scene number, a time and a short description.';return}
+   if(D.scenes.some(x=>x.day===st.day&&x.no===f.no&&x.uid!==u)){$('#er').textContent=`Scene ${f.no} is already on this day.`;return}
+   f.dur=+f.dur;if(u)Object.assign(scene(u),f);else D.scenes.push({...f,uid:uid(),day:st.day});save();close();render(false);say(u?`Sc ${f.no} saved`:`Sc ${f.no} added`)}};
+ draw()}
+
+function pasteSheet(){let found=[],bad=[];
+ open(`${sheetHead('Paste a scene list')}<div class="form"><label class="fld"><span>One scene per line, any order</span><textarea id="pt" placeholder="Sc 12A | Rooftop chase | 2:30 pm&#10;08:00 Scene 4 Market crowd&#10;3. INT. Kitchen, Ravi argues 9:30"></textarea></label><div class="parsed" id="pv"></div><button class="lb" id="pa" disabled style="opacity:.4">Add scenes</button></div>`);
+ const pt=$('#pt'),pv=$('#pv'),pa=$('#pa');
+ pt.oninput=()=>{found=[];bad=[];pt.value.split(/\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{const r=parseLine(l);r?found.push(r):bad.push(l)});
+  pv.innerHTML=found.map(r=>`<div><time>${r.time}</time><span>Sc ${esc(r.no)}, ${esc(r.title)}</span></div>`).join('')+bad.map(l=>`<div><span class="bad">${esc(l)}</span></div>`).join('');
+  pa.disabled=!found.length;pa.style.opacity=found.length?1:.4;pa.textContent=found.length?`Add ${found.length} scene${found.length>1?'s':''}`:'Add scenes'};
+ pa.onclick=()=>{found.forEach(r=>D.scenes.push({uid:uid(),day:st.day,dur:60,set:'',cast:[],status:'pending',...r}));save();close();render(false);say(`${found.length} scenes added${bad.length?`, ${bad.length} skipped`:''}`)}}
+
+/* ----- Cast: detail, add, edit ----- */
 function castSheet(id){const c=cast(id),d=day(st.day),list=scenesOf(st.day).filter(s=>s.cast.includes(id));
- open(`<div style="display:flex;align-items:center;gap:16px">${av(c,64)}<div><h2 style="margin:0">${esc(c.name)}</h2><span style="color:var(--mute)">as ${esc(c.role)}</span></div></div>
- <div class="rows"><div class="row"><i data-lucide="alarm-clock"></i>Call<span class="r">${d.calls[id]||'Off today'}</span></div><div class="row"><i data-lucide="map-pin"></i>${esc(d.loc)}</div>
- ${list.map(s=>`<button class="row" style="width:100%;text-align:left" data-s="${s.id}"><span class="dot ${s.status}"></span>Sc ${esc(s.id)}, ${esc(s.title)}<span class="r">${s.time}</span></button>`).join('')}</div>`);
- $$('#sb [data-s]').forEach(b=>b.onclick=()=>sceneSheet(b.dataset.s))}
+ open(`<div class="shd"><div style="display:flex;align-items:center;gap:16px">${av(c,64)}<div><h2 style="margin:0">${esc(c.name)}</h2><span style="color:var(--mute)">as ${esc(c.role)}</span></div></div><button class="icb" id="ec" aria-label="Edit">${ic('pen',18)}</button></div>
+ <div class="rows"><div class="row">${ic('clock')}Call<span class="r">${d.calls[id]||'Off today'}</span></div><div class="row">${ic('pin')}${esc(d.loc)}</div>
+ ${list.map(s=>`<button class="row" style="width:100%;text-align:left" data-s="${s.uid}"><span class="dot ${s.status}"></span>Sc ${esc(s.no)}, ${esc(s.title)}<span class="r">${s.time}</span></button>`).join('')}</div>`);
+ $$('#sb [data-s]').forEach(b=>b.onclick=()=>sceneSheet(b.dataset.s));$('#ec').onclick=()=>castForm(id)}
 
-function daySheet(){open(`<h2 style="margin:0 0 14px">Shoot days</h2>${DAYS.map((d,i)=>{const l=scenesOf(d.date),sh=l.filter(s=>s.status==='shot').length;
- return `<button class="opt" data-d="${d.date}"><span class="display" style="font-size:34px;width:40px">${i+1}</span><span><b style="display:block">${fd(d.date)}</b><small style="color:var(--mute)">${esc(d.loc)}</small></span><span class="ck ${st.day===d.date?'on':''}">${st.day===d.date?'<i data-lucide="check"></i>':''}</span></button>`}).join('')}`);
- $$('#sb [data-d]').forEach(b=>b.onclick=()=>{st.day=b.dataset.d;close();render()})}
+function castForm(id){const c=id?cast(id):{name:'',role:''},d=day(st.day);
+ open(`${sheetHead(id?'Edit cast':'Add cast')}<form class="form" id="cf2"><label class="fld"><span>Name</span><input name="name" value="${esc(c.name)}" placeholder="Anya Rao"></label>
+ <label class="fld"><span>Character</span><input name="role" value="${esc(c.role)}" placeholder="Meera"></label>
+ <label class="fld"><span>Call time on day ${dayNo(st.day)}</span><input name="call" type="time" value="${esc(id?d.calls[id]||'':'')}"></label>
+ <p class="err" id="er"></p><button class="lb">${id?'Save':'Add to cast'}</button>${id&&d.calls[id]?`<button type="button" class="del" id="off">Remove from day ${dayNo(st.day)}</button>`:''}</form>`);
+ const fm=$('#cf2');const o=$('#off');if(o)o.onclick=()=>{delete d.calls[id];save();close();render(false);say(`${c.name} is off day ${dayNo(st.day)}`)};
+ fm.onsubmit=e=>{e.preventDefault();const name=fm.elements.name.value.trim(),role=fm.elements.role.value.trim(),call=fm.elements.call.value;
+  if(!name){$('#er').textContent='Add a name.';return}
+  let cid=id;if(id)Object.assign(cast(id),{name,role});else{cid=uid();D.cast.push({id:cid,name,role,c:COLORS[D.cast.length%COLORS.length]})}
+  if(call)d.calls[cid]=call;else delete d.calls[cid];save();close();render(false);say(id?`${name} saved`:`${name} added`)}}
 
-function filterSheet(){open(`<h2 style="margin:0 0 14px">Cast</h2>${CAST.map(c=>`<button class="opt" data-c="${c.id}">${av(c,36)}<span><b>${esc(c.name)}</b> <span style="color:var(--mute)">${esc(c.role)}</span></span><span class="ck ${st.f.cast.includes(c.id)?'on':''}">${st.f.cast.includes(c.id)?'<i data-lucide="check"></i>':''}</span></button>`).join('')}<button class="lb" style="margin-top:18px" id="fd">Show scenes</button>`);
- $$('#sb [data-c]').forEach(b=>b.onclick=()=>{const a=st.f.cast,id=b.dataset.c;a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);filterSheet()});$('#fd').onclick=()=>{close();render()}}
+/* ----- Day: switch, edit, add, reset ----- */
+function daySheet(){open(`${sheetHead('Shoot days',`<button class="plus" id="addD" aria-label="Add shoot day">${ic('plus')}</button>`)}<div style="margin-top:10px">${sortedDays().map((d,i)=>`<button class="opt" data-d="${d.id}"><span class="display" style="font-size:34px;width:40px">${i+1}</span><span><b style="display:block">${fd(d.date)}</b><small style="color:var(--mute)">${esc(d.loc||'No location')}</small></span><span class="ck ${st.day===d.id?'on':''}">${st.day===d.id?ic('check',14):''}</span></button>`).join('')}</div>
+ <div class="two" style="margin-top:14px"><button class="gb" id="editD">${ic('pen',18)}Edit day ${dayNo(st.day)}</button><button class="gb" id="rs">${ic('reset',18)}Reset sample</button></div>`);
+ $$('#sb [data-d]').forEach(b=>b.onclick=()=>{st.day=b.dataset.d;close();render()});$('#addD').onclick=()=>dayForm();$('#editD').onclick=()=>dayForm(st.day);
+ $('#rs').onclick=()=>{D=seed();st.day=D.days[0].id;st.chat=[];save();close();render();say('Sample data restored')}}
+function dayForm(id){const d=id?day(id):{date:'',loc:'',call:''};
+ open(`${sheetHead(id?`Edit day ${dayNo(id)}`:'New shoot day')}<form class="form" id="df"><label class="fld"><span>Date</span><input type="date" name="date" value="${esc(d.date)}"></label>
+ <label class="fld"><span>Location</span><input name="loc" value="${esc(d.loc)}" placeholder="Fort Kochi jetty"></label><label class="fld"><span>General call</span><input type="time" name="call" value="${esc(d.call)}"></label>
+ <p class="err" id="er"></p><button class="lb">${id?'Save day':'Add day'}</button>${id&&D.days.length>1?'<button type="button" class="del" id="delD">Delete this day</button>':''}</form>`);
+ const fm=$('#df'),dl=$('#delD');
+ if(dl)dl.onclick=()=>{D.days=D.days.filter(x=>x.id!==id);D.scenes=D.scenes.filter(s=>s.day!==id);st.day=sortedDays()[0].id;save();close();render();say('Day deleted')};
+ fm.onsubmit=e=>{e.preventDefault();const v={date:fm.elements.date.value,loc:fm.elements.loc.value.trim(),call:fm.elements.call.value};
+  if(!v.date||!v.loc||!v.call){$('#er').textContent='Add a date, a location and the general call.';return}
+  if(D.days.some(x=>x.date===v.date&&x.id!==id)){$('#er').textContent='There is already a shoot day on that date.';return}
+  if(id)Object.assign(day(id),v);else{const n={id:uid(),calls:{},...v};D.days.push(n);st.day=n.id}save();close();render();say(id?'Day saved':'Shoot day added')}}
 
-function shareSheet(){open(`<h2 style="margin:0">Share</h2>
- <div class="link"><span>callsheet.app/monsoon-ferry</span><button id="cp">Copy</button></div>
- <div class="opt" style="margin-top:10px"><i data-lucide="globe"></i><span>Anyone with the link</span><button class="tg on" id="tgl" aria-label="Link access"></button></div>
- <div class="rows" style="margin-top:8px">${PEOPLE.map(p=>`<div class="row"><span class="face ${p.live?'live':''}" style="background:${p.c};margin:0;box-shadow:0 0 0 2.5px var(--s1)">${p.i}</span><span>${p.n}<br><small style="color:var(--mute)">${p.role}</small></span><span class="r">${p.acc}</span></div>`).join('')}</div>`);
- $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText('https://callsheet.app/monsoon-ferry')}catch(_){}e.target.textContent='Copied'};$('#tgl').onclick=e=>e.currentTarget.classList.toggle('on')}
+function filterSheet(){open(`${sheetHead('Filter by cast')}<div style="margin-top:10px">${D.cast.map(c=>`<button class="opt" data-c="${c.id}">${av(c,36)}<span><b>${esc(c.name)}</b> <span style="color:var(--mute)">${esc(c.role)}</span></span><span class="ck ${st.f.cast.includes(c.id)?'on':''}">${st.f.cast.includes(c.id)?ic('check',14):''}</span></button>`).join('')}</div><button class="lb" style="margin-top:18px" id="fdn">Show scenes</button>`);
+ $$('#sb [data-c]').forEach(b=>b.onclick=()=>{const a=st.f.cast,id=b.dataset.c;a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);filterSheet()});$('#fdn').onclick=()=>{close();render()}}
 
-function plugSheet(q){open(`<h2 style="margin:0">Same answers, anywhere</h2>
- <div class="wa"><div class="q">${esc(q)}</div><div class="a">${esc(whatsapp(q))}</div></div>
- <div class="tools">${['find_scenes(query)','get_call_time(cast, date)','get_call_sheet(date)','update_scene(id, status)'].map(t=>`<div><i data-lucide="plug"></i>${t}</div>`).join('')}</div>`)}
+function shareSheet(){open(`${sheetHead('Share')}<div class="link"><span>clapboard.app/monsoon-ferry</span><button id="cp">Copy</button></div>
+ <div class="opt" style="margin-top:10px">${ic('globe')}<span>Anyone with the link can view</span><button class="tg on" id="tgl" aria-label="Link access"></button></div>
+ <div class="rows" style="margin-top:8px">${PEOPLE.map(p=>`<div class="row"><span class="face ${p.live?'live':''}" style="background:${p.c};margin:0;box-shadow:0 0 0 2.5px var(--s1)">${p.i}</span><span>${p.n}<br><small style="color:var(--mute)">${p.role}</small></span><span class="r">${p.acc}</span></div>`).join('')}</div>
+ <p class="credit">Prototype. Sharing and live presence are simulated.</p>`);
+ $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText('https://clapboard.app/monsoon-ferry')}catch(_){}e.target.textContent='Copied'};$('#tgl').onclick=e=>e.currentTarget.classList.toggle('on')}
+function plugSheet(q){open(`${sheetHead('Same answers, anywhere')}<div class="wa"><div class="q">${esc(q)}</div><div class="a">${esc(whatsapp(q))}</div></div>
+ <div class="tools">${['find_scenes(query)','get_call_time(cast, date)','get_call_sheet(date)','update_scene(id, status)'].map(t=>`<div>${ic('plug',16)}${t}</div>`).join('')}</div>`)}
 
-/* ---------- Screens ---------- */
-const header=()=>`<div class="top"><button class="proj press" id="dayBtn"><span class="mk"><i data-lucide="clapperboard"></i></span>Day ${dayNo(st.day)}<i class="cv" data-lucide="chevron-down"></i></button>
- <div class="who"><button class="faces" id="shareBtn" aria-label="Share">${PEOPLE.map(p=>`<span class="face ${p.live?'live':''}" style="background:${p.c}">${p.i}</span>`).join('')}</button><a class="ib" href="#notes" aria-label="Notes"><i data-lucide="notebook-pen"></i></a></div></div>`;
+/* ================= Screens ================= */
+const header=()=>`<div class="top"><div class="brand"><span class="mk">${ic('clap')}</span><b>Clapboard</b></div>
+ <div class="who"><button class="faces" id="shareBtn" aria-label="Share">${PEOPLE.map(p=>`<span class="face ${p.live?'live':''}" style="background:${p.c}">${p.i}</span>`).join('')}</button></div></div>`;
+const dayLine=()=>{const d=day(st.day);return `<button class="dayb" id="dayBtn">Day ${dayNo(st.day)}, ${fd(d.date,{weekday:'long',day:'numeric',month:'long'})}${ic('down')}</button>`};
 
 function today(){const d=day(st.day),l=scenesOf(st.day),sh=l.filter(s=>s.status==='shot').length,demo=st.day===DEMO;
- const now=demo?l.find(s=>s.time<=NOW&&addM(s.time,s.dur)>NOW):null,nxt=l.filter(s=>s.status==='pending'&&s!==now&&(!demo||s.time>NOW));
+ const now=demo?l.find(s=>s.time<=NOW&&addM(s.time,s.dur||60)>NOW&&s.status!=='pushed'):null,nxt=l.filter(s=>s.status==='pending'&&s!==now&&(!demo||s.time>NOW));
  const calls=Object.entries(d.calls).sort((a,b)=>a[1].localeCompare(b[1]));
- return `${header()}<div class="eyebrow">${fd(st.day,{weekday:'long',day:'numeric',month:'long'})}</div>
- <h1 class="display call">${d.call}</h1>
- <div class="loc"><i data-lucide="map-pin"></i>${esc(d.loc)}</div>
- <div class="segs" id="segs">${l.map(s=>`<i class="${s.status}"></i>`).join('')}</div><div class="segl"><span>${sh} of ${l.length} shot</span><span>${l.reduce((a,s)=>a+s.pages,0)} pages</span></div>
- ${now?`<button class="now press" data-s="${now.id}"><div class="h"><span class="tagnow"><i></i>Now rolling</span><span style="font-weight:600;font-size:13px">until ${addM(now.time,now.dur)}</span></div><div class="n">Sc ${esc(now.id)}</div><div class="t">${esc(now.title)}</div><div class="f">${avs(now.cast,30)}<span>${esc(now.set)}</span></div></button>`:''}
- ${nxt.length?`<div class="sec"><h2>Up next</h2><button onclick="location.hash='scenes'">All</button></div><div class="rail">${nxt.map(s=>`<button class="nx press" data-s="${s.id}"><time>${s.time}</time><span class="n">${esc(s.id)}</span><span class="t">${esc(s.title)}</span>${avs(s.cast,26)}</button>`).join('')}</div>`:''}
- <div class="sec"><h2>On call</h2></div><div class="oncall">${calls.map(([id,t])=>`<button class="oc press" data-c="${id}">${av(cast(id),60)}<b>${esc(cast(id).name)}</b><span>${t}</span></button>`).join('')}</div>`}
+ return `${header()}${dayLine()}<h1 class="display call">${esc(d.call)}</h1><div class="loc">${ic('pin',17)}${esc(d.loc)}</div>
+ <div class="quick"><a class="chip" href="#callsheet">${ic('doc',16)}Call sheet</a><a class="chip" href="#notes">${ic('pen',16)}Notes</a></div>
+ ${l.length?`<div class="segs" id="segs">${l.map(s=>`<i class="${s.status}"></i>`).join('')}</div><div class="segl"><span>${sh} of ${l.length} shot</span><span>${l.length-sh} to go</span></div>`:`<div class="empty"><div class="display">No scenes yet</div><p>Add them one by one or paste a list.</p><button class="lb" id="addFirst">${ic('plus',18)}Add scenes</button></div>`}
+ ${now?`<button class="now press" data-s="${now.uid}"><div class="h"><span class="tagnow"><i></i>Now rolling</span><span style="font-weight:600;font-size:13px">until ${addM(now.time,now.dur||60)}</span></div><div class="n">Sc ${esc(now.no)}</div><div class="t">${esc(now.title)}</div><div class="f">${avs(now.cast,30)}<span>${esc(now.set)}</span></div></button>`:''}
+ ${nxt.length?`<div class="sec"><h2>Up next</h2><a href="#scenes" style="color:var(--mute);font-size:14px;text-decoration:none">All</a></div><div class="rail">${nxt.map(s=>`<button class="nx press" data-s="${s.uid}"><time>${s.time}</time><span class="n">${esc(s.no)}</span><span class="t">${esc(s.title)}</span>${avs(s.cast,26)}</button>`).join('')}</div>`:''}
+ ${calls.length?`<div class="sec"><h2>On call</h2></div><div class="oncall">${calls.map(([id,t])=>`<button class="oc press" data-c="${id}">${av(cast(id),60)}<b>${esc(cast(id).name)}</b><span>${t}</span></button>`).join('')}</div>`:''}`}
 
 function filtered(){const f=st.f;return scenesOf(st.day).filter(s=>f.cast.every(id=>s.cast.includes(id))&&(!f.ie||s.ie===f.ie)&&(!f.dn||s.dn===f.dn)&&(!f.status||s.status===f.status))}
-function scenes(){const f=st.f,l=filtered(),c=(k,v,t)=>`<button class="chip ${f[k]===v?'on':''}" data-k="${k}" data-v="${v}">${t}</button>`;
- return `${header()}<div class="shead"><h1 class="title">Scenes</h1><div class="tog"><button class="${st.mode==='deck'?'on':''}" data-m="deck" aria-label="Cards"><i data-lucide="gallery-vertical-end"></i></button><button class="${st.mode==='list'?'on':''}" data-m="list" aria-label="List"><i data-lucide="list"></i></button></div></div>
- <div class="chips"><button class="chip ${f.cast.length?'on':''}" id="castF"><i data-lucide="users"></i>${f.cast.length?f.cast.map(id=>cast(id).name).join(', '):'Cast'}</button>${c('ie','INT','Inside')}${c('ie','EXT','Outside')}${c('dn','Night','Night')}${st.mode==='list'?c('status','shot','Shot')+c('status','pushed','Pushed'):''}</div>
+function scenesV(){const f=st.f,l=filtered(),c=(k,v,t)=>`<button class="chip ${f[k]===v?'on':''}" data-k="${k}" data-v="${v}">${t}</button>`;
+ return `${header()}${dayLine()}<div class="shead" style="margin-top:4px"><h1 class="title">Scenes</h1><div class="hd-r"><div class="tog"><button class="${st.mode==='deck'?'on':''}" data-m="deck" aria-label="Cards">${ic('cards',18)}</button><button class="${st.mode==='list'?'on':''}" data-m="list" aria-label="List">${ic('list',18)}</button></div><button class="plus" id="addS" aria-label="Add scene">${ic('plus')}</button></div></div>
+ <div class="chips"><button class="chip ${f.cast.length?'on':''}" id="castF">${ic('users',16)}${f.cast.length?f.cast.map(id=>esc(cast(id).name)).join(', '):'Cast'}</button>${c('ie','INT','Inside')}${c('ie','EXT','Outside')}${c('dn','Night','Night')}${st.mode==='list'?c('status','shot','Shot')+c('status','pushed','Pushed'):''}</div>
  ${st.mode==='deck'?deck(l):list(l)}`}
 function deck(l){const p=l.filter(s=>s.status==='pending');
- if(!p.length)return `<div class="done"><div class="display">All decided</div><p>Nothing left to shoot in this view.</p></div>`;
- return `<div class="deck" id="deck">${p.slice(0,3).reverse().map((s,i,a)=>{const k=a.length-1-i;return `<div class="card" data-id="${s.id}" style="transform:translateY(${k*14}px) scale(${1-k*.05});opacity:${1-k*.3};z-index:${9-k}">
- <span class="stamp y">Shot</span><span class="stamp x">Push</span><time>${s.time} to ${addM(s.time,s.dur)}</time><div class="n">${esc(s.id)}</div><h3>${esc(s.title)}</h3>
- <div class="meta"><span class="pill">${s.ie}</span><span class="pill">${esc(s.set)}</span><span class="pill">${s.pages} pg</span></div><div class="foot">${avs(s.cast,38)}<i data-lucide="chevron-up" style="color:var(--dim)"></i></div></div>`}).join('')}</div>
- <div class="acts"><button class="rb x" id="no" aria-label="Push"><i data-lucide="arrow-right"></i></button><button class="rb u" id="un" aria-label="Undo"><i data-lucide="undo-2"></i></button><button class="rb y" id="yes" aria-label="Shot"><i data-lucide="check"></i></button></div>
- <div class="count">${p.length} to go</div>`}
-function list(l){return l.length?`<div class="list">${l.map(s=>`<button class="li" data-s="${s.id}"><time>${s.time}</time><span><b>${esc(s.id)}  ${esc(s.title)}</b><small>${esc(s.set)}</small></span><span class="dot ${s.status}"></span></button>`).join('')}</div>`:`<div class="done"><div class="display">Nothing here</div><p>Try fewer filters.</p></div>`}
+ if(!p.length)return `<div class="done"><div class="display">${l.length?'All decided':'No scenes'}</div><p>${l.length?'Nothing left to shoot in this view.':'Tap + to add the first one.'}</p></div>`;
+ return `<div class="deck" id="deck">${p.slice(0,3).reverse().map((s,i,a)=>{const k=a.length-1-i;return `<div class="card" data-id="${s.uid}" style="transform:translateY(${k*14}px) scale(${1-k*.05});opacity:${1-k*.3};z-index:${9-k}">
+ <span class="stamp y">Shot</span><span class="stamp x">Push</span><time>${s.time} to ${addM(s.time,s.dur||60)}</time><div class="n">${esc(s.no)}</div><h3>${esc(s.title)}</h3>
+ <div class="meta"><span class="pill">${s.ie==='INT'?'Inside':'Outside'}</span>${s.set?`<span class="pill">${esc(s.set)}</span>`:''}<span class="pill">${s.dn}</span></div><div class="foot">${avs(s.cast,38)}<span style="color:var(--dim)">${ic('up')}</span></div></div>`}).join('')}</div>
+ <div class="acts"><button class="rb x" id="no" aria-label="Push">${ic('right')}</button><button class="rb u" id="un" aria-label="Undo">${ic('undo')}</button><button class="rb y" id="yes" aria-label="Shot">${ic('check')}</button></div><div class="count">${p.length} to go</div>`}
+function list(l){return l.length?`<div class="list">${l.map(s=>`<button class="li" data-s="${s.uid}"><time>${s.time}</time><span><b>${esc(s.no)}  ${esc(s.title)}</b><small>${esc(s.set||(s.ie==='INT'?'Inside':'Outside'))}</small></span><span class="dot ${s.status}"></span></button>`).join('')}</div>`:`<div class="done"><div class="display">Nothing here</div><p>Try fewer filters, or tap + to add.</p></div>`}
 
-function castView(){const d=day(st.day),C=2*Math.PI*41;
- return `${header()}<h1 class="title">Cast</h1><div class="eyebrow" style="margin-top:8px">${fd(st.day)}, ${esc(d.loc)}</div>
- <div class="cgrid">${CAST.slice().sort((a,b)=>(d.calls[a.id]||'99').localeCompare(d.calls[b.id]||'99')).map(c=>{const l=scenesOf(st.day).filter(s=>s.cast.includes(c.id)),p=l.length?l.filter(s=>s.status==='shot').length/l.length:0;
+function castV(){const d=day(st.day),C=2*Math.PI*41;
+ return `${header()}${dayLine()}<div class="shead" style="margin-top:4px"><h1 class="title">Cast</h1><button class="plus" id="addC" aria-label="Add cast">${ic('plus')}</button></div>
+ <div class="cgrid">${[...D.cast].sort((a,b)=>(d.calls[a.id]||'99').localeCompare(d.calls[b.id]||'99')).map(c=>{const l=scenesOf(st.day).filter(s=>s.cast.includes(c.id)),p=l.length?l.filter(s=>s.status==='shot').length/l.length:0;
  return `<button class="cg press ${d.calls[c.id]?'':'off'}" data-c="${c.id}"><span class="av" style="width:76px;height:76px;font-size:26px;background:${c.c}">${esc(c.name[0])}<svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="41" stroke="var(--s2)"/><circle cx="44" cy="44" r="41" stroke="var(--live)" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg></span><b>${esc(c.name)}</b><span>${d.calls[c.id]||'Off'}</span></button>`}).join('')}</div>`}
 
 function plan(){const lead=(new Date(2026,11,1).getDay()+6)%7;let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
- for(let n=1;n<=31;n++){const iso='2026-12-'+String(n).padStart(2,'0');cells+=`<button class="md ${day(iso)?'sd':''} ${st.cal===iso?'sel':''}" data-cal="${iso}"><span>${n}</span></button>`}
- const sel=day(st.cal),l=scenesOf(st.cal);
+ for(let n=1;n<=31;n++){const iso='2026-12-'+String(n).padStart(2,'0');cells+=`<button class="md ${dayByDate(iso)?'sd':''} ${st.cal===iso?'sel':''}" data-cal="${iso}"><span>${n}</span></button>`}
+ const sel=dayByDate(st.cal),l=sel?scenesOf(sel.id):[];
  return `${header()}<h1 class="title">December</h1><div class="mgrid">${'MTWTFSS'.split('').map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div>
- <div class="sec"><h2>${fd(st.cal,{weekday:'long',day:'numeric'})}</h2>${sel?`<button id="openDay">Open day</button>`:''}</div>
- ${sel?`<div class="agenda">${l.map(s=>`<button class="ag press" data-s="${s.id}"><span class="bar ${s.status}"></span><span><b>${esc(s.title)}</b><small>Sc ${esc(s.id)}, ${esc(s.set)}</small></span><time>${s.time}<br><small>${s.dur} min</small></time></button>`).join('')}</div>`:`<div class="eyebrow">No shoot. Pick a day with a dot.</div>`}`}
+ <div class="sec"><h2>${fd(st.cal,{weekday:'long',day:'numeric'})}</h2>${sel?`<button id="openDay">Open day</button>`:`<button id="newDay">Add shoot day</button>`}</div>
+ ${sel?(l.length?`<div class="agenda">${l.map(s=>`<button class="ag press" data-s="${s.uid}"><span class="bar ${s.status}"></span><span><b>${esc(s.title)}</b><small>Sc ${esc(s.no)}, ${esc(s.set||sel.loc)}</small></span><time>${s.time}<br><small>${s.dur||60} min</small></time></button>`).join('')}</div>`:`<div class="eyebrow">No scenes on this day yet.</div>`):`<div class="eyebrow">No shoot on this day.</div>`}`}
 
-function notesView(){return `<button class="back" onclick="history.back()"><i data-lucide="chevron-left"></i>Back</button><div class="doc" id="ed"></div>`}
-function drawNotes(){const ed=$('#ed');if(!ed)return;
- ed.innerHTML=notes.map((b,i)=>`<div class="blk ${b.t} ${b.d?'d':''}" data-i="${i}">${b.t==='todo'?`<button class="cb ${b.d?'on':''}" data-tk="${i}" aria-label="Done">${b.d?'<i data-lucide="check"></i>':''}</button>`:''}<div contenteditable="true">${mentions(b.x)}</div>${i===4?'<span class="caret"><b>Aswathy</b></span>':''}</div>`).join('');icons();
- $$('[data-tk]').forEach(b=>b.onclick=()=>{const n=notes[+b.dataset.tk];n.d=!n.d;save();drawNotes()});
+function callsheet(){const d=day(st.day),l=scenesOf(st.day),calls=Object.entries(d.calls).sort((a,b)=>a[1].localeCompare(b[1]));
+ return `<div class="shd"><button class="back" onclick="history.back()">${ic('left')}Back</button><button class="chip" id="cpy">${ic('copy',16)}Copy as text</button></div>
+ <div class="cs-hero"><div class="eyebrow">Monsoon Ferry, day ${dayNo(st.day)} of ${D.days.length}</div><div class="eyebrow" style="color:var(--ink);margin-top:4px">${fd(d.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+ <div class="eyebrow" style="margin-top:18px">General call</div><h1 class="display">${esc(d.call)}</h1><div class="loc">${ic('pin',17)}${esc(d.loc)}</div></div>
+ <div class="cs-sec">Cast</div>${calls.length?calls.map(([id,t])=>`<button class="csr" data-c="${id}"><time>${t}</time><span><b>${esc(cast(id).name)}</b><small>as ${esc(cast(id).role)}</small></span>${av(cast(id),30)}</button>`).join(''):'<p class="eyebrow">No cast called.</p>'}
+ <div class="cs-sec">Scenes</div>${l.length?l.map(s=>`<button class="csr" data-s="${s.uid}"><time>${s.time}</time><span><b>Sc ${esc(s.no)}, ${esc(s.title)}</b><small>${s.ie==='INT'?'Inside':'Outside'}, ${esc(s.set||d.loc)}</small></span><span class="dot ${s.status}"></span></button>`).join(''):'<p class="eyebrow">No scenes added.</p>'}
+ <p class="credit">Clapboard, a test build for Pauly Jr</p>`}
+function sheetText(){const d=day(st.day),l=scenesOf(st.day),calls=Object.entries(d.calls).sort((a,b)=>a[1].localeCompare(b[1]));
+ return `*Monsoon Ferry, day ${dayNo(st.day)}*\n${fd(d.date,{weekday:'long',day:'numeric',month:'long'})}\n${d.loc}\nGeneral call ${d.call}\n\n*Cast*\n${calls.map(([id,t])=>`${t}  ${cast(id).name} (${cast(id).role})`).join('\n')}\n\n*Scenes*\n${l.map(s=>`${s.time}  Sc ${s.no}  ${s.title}`).join('\n')}`}
+
+function notesV(){return `<button class="back" onclick="history.back()">${ic('left')}Back</button><div class="doc" id="ed"></div>`}
+function drawNotes(){const ed=$('#ed');if(!ed)return;const N=D.notes;
+ ed.innerHTML=N.map((b,i)=>`<div class="blk ${b.t} ${b.d?'d':''}" data-i="${i}">${b.t==='todo'?`<button class="cb ${b.d?'on':''}" data-tk="${i}" aria-label="Done">${b.d?ic('check',13):''}</button>`:''}<div contenteditable="true">${mentions(b.x)}</div>${i===4?'<span class="caret"><b>Aswathy</b></span>':''}</div>`).join('');
+ $$('[data-tk]').forEach(b=>b.onclick=()=>{const n=N[+b.dataset.tk];n.d=n.d?0:1;save();drawNotes()});
  $$('#ed [contenteditable]').forEach(el=>{const i=+el.parentElement.dataset.i;
-  el.oninput=()=>{const b=notes[i],x=el.innerText.replace(/\n$/,'');
+  el.oninput=()=>{const b=N[i],x=el.innerText.replace(/\n$/,'');
    for(const[re,t]of[[/^##\s/,'h2'],[/^#\s/,'h1'],[/^(- \[ \]|\[\])\s?/,'todo'],[/^[-*]\s/,'li']]){if(b.t==='p'||(b.t==='h1'&&t==='h2')){const m=x.match(re);if(m){b.t=t;b.x=x.slice(m[0].length);b.d=0;save();drawNotes();focus(i);return}}}
    b.x=x;save();menu(el,i)};
-  el.onkeydown=e=>{const b=notes[i];if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!b.x&&b.t!=='p'){b.t='p';drawNotes();focus(i);return}notes.splice(i+1,0,{t:['li','todo'].includes(b.t)?b.t:'p',x:'',d:0});save();drawNotes();focus(i+1)}
-   if(e.key==='Backspace'&&!el.innerText.trim()){e.preventDefault();if(b.t!=='p'){b.t='p';drawNotes();focus(i)}else if(notes.length>1){notes.splice(i,1);save();drawNotes();focus(Math.max(0,i-1))}}};
+  el.onkeydown=e=>{const b=N[i];if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!b.x&&b.t!=='p'){b.t='p';drawNotes();focus(i);return}N.splice(i+1,0,{t:['li','todo'].includes(b.t)?b.t:'p',x:'',d:0});save();drawNotes();focus(i+1)}
+   if(e.key==='Backspace'&&!el.innerText.trim()){e.preventDefault();if(b.t!=='p'){b.t='p';drawNotes();focus(i)}else if(N.length>1){N.splice(i,1);save();drawNotes();focus(Math.max(0,i-1))}}};
   el.onblur=()=>setTimeout(()=>{$('.menu')?.remove();if(!document.activeElement?.isContentEditable)drawNotes()},150)})}
 function focus(i){const el=$$('#ed [contenteditable]')[i];if(!el)return;el.focus();const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}
-function menu(el,i){$('.menu')?.remove();const m=notes[i].x.match(/@(\w*)$/);if(!m)return;const o=CAST.filter(c=>c.name.toLowerCase().startsWith(m[1].toLowerCase()));if(!o.length)return;
+function menu(el,i){$('.menu')?.remove();const m=D.notes[i].x.match(/@(\w*)$/);if(!m)return;const o=D.cast.filter(c=>c.name.toLowerCase().startsWith(m[1].toLowerCase()));if(!o.length)return;
  const d=document.createElement('div');d.className='menu';d.style.top=(el.getBoundingClientRect().bottom-$('#device').getBoundingClientRect().top+6)+'px';
- d.innerHTML=o.map(c=>`<button data-m="${c.name}">${av(c,30)}${esc(c.name)}</button>`).join('');$('#device').appendChild(d);
- d.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault();notes[i].x=notes[i].x.replace(/@(\w*)$/,'@'+b.dataset.m+' ');save();d.remove();drawNotes();focus(i)})}
+ d.innerHTML=o.map(c=>`<button data-m="${esc(c.name)}">${av(c,30)}${esc(c.name)}</button>`).join('');$('#device').appendChild(d);
+ d.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault();D.notes[i].x=D.notes[i].x.replace(/@(\w*)$/,'@'+b.dataset.m+' ');save();d.remove();drawNotes();focus(i)})}
 
 const SUGS=['Today with @Nivin @Aju','@Meera call time','Night scenes','What is next?'];
-function askView(){return st.chat.length?`<div class="thread">${st.chat.join('')}</div>`:`<div class="ask-empty"><div class="eyebrow">Ask the sheet</div><h1 class="display" style="font-size:54px;margin-top:10px">What do you need to know?</h1><div class="sugs">${SUGS.map(s=>`<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}
+function askV(){return st.chat.length?`<div class="thread">${st.chat.join('')}</div>`:`<div class="ask-empty">${header()}<div class="eyebrow">Ask the sheet</div><h1 class="display" style="font-size:54px;margin-top:10px">What do you need to know?</h1><div class="sugs">${SUGS.map(s=>`<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}
 function answer(q){const p=parse(q),r=run(p),c=chips(p);let body;
- if(r.kind==='calls')body=r.items.map(i=>`<button class="rc press" data-c="${i.c.id}"><span style="display:flex;align-items:center;gap:12px">${av(i.c,36)}<span><b>${esc(i.c.name)}</b><small>${fd(i.d)}</small></span></span><span class="big">${i.t||'Off'}</span></button>`).join('');
- else body=r.items.length?r.items.map(s=>`<button class="rc press" data-s="${s.id}"><span><b>${esc(s.title)}</b><small>Sc ${esc(s.id)}, ${fd(s.day)}</small></span><span class="big">${s.time}</span></button>`).join(''):`<p class="nores">Nothing matches. Try @ a name, a day or night.</p>`;
- return `<div class="me">${mentions(q)}</div><div class="bot enter">${c.length?`<div class="read">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${body}<button class="chip" style="margin-top:4px" data-plug="${esc(q)}"><i data-lucide="message-circle"></i>Send on WhatsApp</button></div>`}
+ if(r.kind==='calls')body=r.items.map(i=>`<button class="rc press" data-c="${i.c.id}"><span style="display:flex;align-items:center;gap:12px">${av(i.c,36)}<span><b>${esc(i.c.name)}</b><small>${fd(day(i.d).date)}</small></span></span><span class="big">${i.t||'Off'}</span></button>`).join('');
+ else body=r.items.length?r.items.map(s=>`<button class="rc press" data-s="${s.uid}"><span><b>${esc(s.title)}</b><small>Sc ${esc(s.no)}, ${fd(day(s.day).date)}</small></span><span class="big">${s.time}</span></button>`).join(''):`<p class="nores">Nothing matches. Try @ a name, a day or night.</p>`;
+ return `<div class="me">${mentions(q)}</div><div class="bot enter">${c.length?`<div class="read">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${body}<button class="chip" style="margin-top:4px" data-plug="${esc(q)}">${ic('chat',16)}Send on WhatsApp</button></div>`}
 function ask(q){if(!q.trim())return;st.chat.push(answer(q));render(false);const sc=$('#scroll');setTimeout(()=>sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'}),40)}
 
-/* ---------- Router ---------- */
-const V={today,scenes,cast:castView,plan,notes:notesView,ask:askView};
+/* ================= Nav + router ================= */
+const NAV=[['today','sun','Today'],['scenes','layers','Scenes'],['ask','sparkles','Ask'],['cast','users','Cast'],['plan','calendar','Calendar']];
+$('#nav').innerHTML=NAV.map(([h,i,l])=>`<a href="#${h}" class="${h==='ask'?'ask':''}" aria-label="${l}">${ic(i,h==='ask'?22:21)}</a>`).join('');
+const V={today,scenes:scenesV,cast:castV,plan,notes:notesV,ask:askV,callsheet};
 const route=()=>V[location.hash.slice(1)]?location.hash.slice(1):'today';
-function render(animate=true){const r=route(),v=$('#view');v.innerHTML=V[r]();if(animate){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}
- $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
- $('#nav').style.display=r==='notes'?'none':'';
+function render(animate=true){if(!day(st.day))st.day=sortedDays()[0].id;const r=route(),v=$('#view');v.innerHTML=V[r]();if(animate){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}
+ $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));$('#nav').style.display=['notes','callsheet'].includes(r)?'none':'';
  $('.composer')?.remove();$('.atp')?.remove();
- icons();
- $$('#view [data-s]').forEach(e=>e.onclick=()=>sceneSheet(e.dataset.s));
- $$('#view [data-c]').forEach(e=>e.onclick=()=>castSheet(e.dataset.c));
- const db=$('#dayBtn');if(db)db.onclick=daySheet;const sb=$('#shareBtn');if(sb)sb.onclick=shareSheet;
+ $$('#view [data-s]').forEach(e=>e.onclick=()=>sceneSheet(e.dataset.s));$$('#view [data-c]').forEach(e=>e.onclick=()=>castSheet(e.dataset.c));
+ const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
+ on('dayBtn',daySheet);on('shareBtn',shareSheet);on('addFirst',()=>sceneForm());on('addS',()=>sceneForm());on('addC',()=>castForm());
  const sg=$('#segs');if(sg)requestAnimationFrame(()=>requestAnimationFrame(()=>sg.classList.add('go')));
- if(r==='scenes'){$$('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;render(false)});$$('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.f[k]=st.f[k]===b.dataset.v?'':b.dataset.v;render(false)});$('#castF').onclick=filterSheet;bindDeck()}
- if(r==='plan'){$$('[data-cal]').forEach(b=>b.onclick=()=>{st.cal=b.dataset.cal;render(false)});const o=$('#openDay');if(o)o.onclick=()=>{st.day=st.cal;location.hash='today'}}
- if(r==='notes')drawNotes();
- if(r==='ask')bindAsk()}
+ if(r==='scenes'){$$('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;render(false)});$$('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.f[k]=st.f[k]===b.dataset.v?'':b.dataset.v;render(false)});on('castF',filterSheet);bindDeck()}
+ if(r==='plan'){$$('[data-cal]').forEach(b=>b.onclick=()=>{st.cal=b.dataset.cal;render(false)});on('openDay',()=>{st.day=dayByDate(st.cal).id;location.hash='today'});on('newDay',()=>{dayForm();setTimeout(()=>{const i=$('#df [name=date]');if(i)i.value=st.cal},0)})}
+ if(r==='callsheet')on('cpy',async()=>{try{await navigator.clipboard.writeText(sheetText());say('Call sheet copied')}catch(e){say('Copy is blocked here')}});
+ if(r==='notes')drawNotes();if(r==='ask')bindAsk()}
 function bindDeck(){const top=$('#deck')?.lastElementChild;if(!top)return;
- const fly=dir=>{top.style.transform=`translate(${dir*520}px,-40px) rotate(${dir*26}deg)`;top.style.opacity=0;const id=top.dataset.id;st.undo.push(id);setTimeout(()=>setSt(id,dir>0?'shot':'pushed'),260)};
+ const fly=dir=>{top.style.transform=`translate(${dir*520}px,-40px) rotate(${dir*26}deg)`;top.style.opacity=0;const u=top.dataset.id;st.undo.push(u);setTimeout(()=>setSt(u,dir>0?'shot':'pushed'),260)};
  let x0=null,dx=0,mv=false;
  top.onpointerdown=e=>{x0=e.clientX;mv=false;top.classList.add('drag');top.setPointerCapture(e.pointerId)};
  top.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6)mv=true;top.style.transform=`translateX(${dx}px) rotate(${dx/16}deg)`;top.querySelector('.y').style.opacity=Math.min(1,Math.max(0,dx/90));top.querySelector('.x').style.opacity=Math.min(1,Math.max(0,-dx/90))};
  top.onpointerup=()=>{top.classList.remove('drag');if(!mv){top.style.transform='';sceneSheet(top.dataset.id)}else if(Math.abs(dx)>90)fly(Math.sign(dx));else{top.style.transform='';top.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}x0=null;dx=0};
  $('#yes').onclick=()=>fly(1);$('#no').onclick=()=>fly(-1);
- $('#un').onclick=()=>{const id=st.undo.pop();if(!id)return;SCENES.find(s=>s.id===id).status='pending';save();render(false)}}
+ $('#un').onclick=()=>{const u=st.undo.pop();if(!u||!scene(u))return;scene(u).status='pending';save();render(false)}}
 function bindAsk(){const dv=$('#device');
- dv.insertAdjacentHTML('beforeend',`<div class="atp" id="atp" hidden></div><form class="composer" id="cf"><input id="ci" placeholder="Ask about scenes or cast" autocomplete="off" aria-label="Ask"><button aria-label="Send"><i data-lucide="arrow-up"></i></button></form>`);icons();
+ dv.insertAdjacentHTML('beforeend',`<div class="atp" id="atp" hidden></div><form class="composer" id="cf"><input id="ci" placeholder="Ask about scenes or cast" autocomplete="off" aria-label="Ask"><button aria-label="Send">${ic('arrowup')}</button></form>`);
  const f=$('#cf'),i=$('#ci'),p=$('#atp');
  f.onsubmit=e=>{e.preventDefault();const v=i.value;i.value='';p.hidden=true;ask(v)};
- i.oninput=()=>{const m=i.value.match(/@(\w*)$/),o=m?CAST.filter(c=>c.name.toLowerCase().startsWith(m[1].toLowerCase())):[];p.hidden=!o.length;
-  p.innerHTML=o.map(c=>`<button class="chip" style="background:var(--s2)" data-at="${c.name}">${av(c,22)}${esc(c.name)}</button>`).join('');
+ i.oninput=()=>{const m=i.value.match(/@(\w*)$/),o=m?D.cast.filter(c=>c.name.toLowerCase().startsWith(m[1].toLowerCase())):[];p.hidden=!o.length;
+  p.innerHTML=o.map(c=>`<button class="chip" style="background:var(--s2)" data-at="${esc(c.name)}">${av(c,22)}${esc(c.name)}</button>`).join('');
   p.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{i.value=i.value.replace(/@(\w*)$/,'@'+b.dataset.at+' ');p.hidden=true;i.focus()})};
  $$('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));$$('[data-plug]').forEach(b=>b.onclick=()=>plugSheet(b.dataset.plug));
- if(st.chat.length){const sc=$('#scroll');sc.scrollTop=sc.scrollHeight}}
+ const sb=$('#shareBtn');if(sb)sb.onclick=shareSheet;if(st.chat.length){const sc=$('#scroll');sc.scrollTop=sc.scrollHeight}}
 addEventListener('hashchange',()=>{close();$('#scroll').scrollTop=0;render()});
 render();
 
-/* ---------- A collaborator acting live (simulated) ---------- */
-setTimeout(()=>{const s=SCENES.find(x=>x.id==='21');if(s.status==='pending')setSt('21','shot',PEOPLE[1])},12000);
+/* A collaborator acting live (simulated) */
+setTimeout(()=>{const s=D.scenes.find(x=>x.day===DEMO&&x.no==='21');if(s&&s.status==='pending')setSt(s.uid,'shot',PEOPLE[1])},12000);
 }
 </script>
 </body>
