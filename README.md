@@ -6,7 +6,7 @@ A tiny call sheet app for a single shoot day. Enter the date, location and gener
 
 Requirements and decisions: [REQUIREMENTS.md](./REQUIREMENTS.md)
 
-**Vision prototype (Clapboard):** `/vision.html` on the same deployment. A clickable mini app showing where this could go: swipe deck, calendar, notes, presence, and a rule-based Ask mode whose one query engine also drives the WhatsApp and MCP previews. Sample data; collaboration is simulated.
+**Clapboard:** `/clapboard` on the same deployment. The phone-first product built on this base: projects, shoot days, scenes and cast, a clean call sheet, per-person share links with Confirm and Add to calendar, WhatsApp sharing, print, paste-to-fill, a scene deck, calendar, scoped notes and a rule-based Ask box. One self-contained file: `public/clapboard/index.html`. Write-up: [docs/WRITEUP.md](./docs/WRITEUP.md).
 
 ## What it does
 - Edit the shoot day, scenes and cast on three swipeable panes. Every change is saved in the browser.
