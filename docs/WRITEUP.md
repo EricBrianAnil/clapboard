@@ -39,11 +39,11 @@ Global tools have already solved the personal, trackable call sheet over email a
 | --- | --- | --- |
 | Personal sheet with my call time first | StudioBinder, SetHero, Filmlet, Setso | Yes: per-person link opens "your call" first |
 | Confirm in one tap | StudioBinder, SetHero | Yes on the receiver's side; the AD seeing it needs a backend |
-| Map link, parking, hospital | StudioBinder, myShoot | Directions link and map embed; parking and hospital next |
+| Map link, parking, hospital | StudioBinder, myShoot | Directions link and a map card that opens Google Maps; parking and hospital next |
 | Private note per person | StudioBinder | Yes, shown only in that person's link |
 | Several projects in one app | myShoot | Yes: project switcher and My days across projects |
 | Delivery on WhatsApp | None found | Yes: whole sheet or per person |
-| Ask in plain words | None found | Yes: "scenes today with @Nivin", rule-based |
+| Ask in plain words | None found | Yes: "scenes today with @Nivin", plus "add scene 33 at 5:30 pm ... with @Nivin", "add cast Anya as Ferry girl at 14:00" and "new project", all rule-based |
 | Script breakdown, payments, onboarding | Filmustage, Studiovity, SetPro | Skipped: different products, better integrated than rebuilt |
 
 ## Key choices and why
