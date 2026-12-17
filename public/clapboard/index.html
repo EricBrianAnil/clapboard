@@ -234,7 +234,9 @@ a.cloc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}a.cloc svg
 .oc>span:last-of-type{font-size:12px;color:var(--mute);margin-top:-8px;font-variant-numeric:tabular-nums}
 .cg>span:last-of-type{font-family:var(--serif);font-size:22px;line-height:1;color:var(--cream)}
 .cs-sec .dpill{font-family:var(--sans)}
+.cfm{display:block;margin-top:4px}.cfm:empty{display:none}
 </style>
+<script src="/clapboard/config.js"></script>
 </head>
 <body>
 
@@ -531,8 +533,8 @@ const mapBox=d=>`<a class="map mapc" href="${esc(mapsUrl(d))}" target="_blank" r
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
-function payload(meId){const d=day(st.day);return{v:1,p:D.name,col:D.color,n:dayNo(st.day),of:D.days.length,d:{date:d.date,loc:d.loc,call:d.call,map:d.map||'',status:d.status||'on',delay:d.delay||0},
- cast:Object.entries(d.calls).map(([id,t])=>{const c=cast(id);return{n:c.name,r:c.role,t,me:id===meId?1:0,note:id===meId?(c.note||''):''}}),
+function payload(meId){const d=day(st.day);return{v:1,sid:D.id+'_'+d.id,p:D.name,col:D.color,n:dayNo(st.day),of:D.days.length,d:{date:d.date,loc:d.loc,call:d.call,map:d.map||'',status:d.status||'on',delay:d.delay||0},
+ cast:Object.entries(d.calls).map(([id,t])=>{const c=cast(id);return{id,n:c.name,r:c.role,t,me:id===meId?1:0,note:id===meId?(c.note||''):''}}),
  sc:scenesOf(st.day).map(x=>({no:x.no,t:x.time,d:x.dur||60,x:x.title,ie:x.ie,set:x.set||'',c:x.cast.map(id=>cast(id).name)}))}}
 const shareUrl=meId=>location.origin+location.pathname+'#cs='+b64e(payload(meId));
 const personMsg=id=>{const d=day(st.day);return `${D.name}, ${fd(d.date,{weekday:'short',day:'numeric',month:'short'})}. Your call ${d.calls[id]}, ${d.loc}. Your day and Confirm: ${shareUrl(id)}`};
@@ -551,6 +553,11 @@ const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+
 const attOf=(d,id)=>((d.att||{})[id])||{};
 const attInfo=(d,id)=>{const a=attOf(d,id),c=d.calls[id];if(a.out)return{t:`Wrapped ${a.out}`,k:'done'};if(a.in){const late=c?mins(a.in)-mins(c):0;return late>5?{t:`Late ${late} min`,k:'warn'}:{t:'On time',k:'ok'}}return{t:'Not arrived',k:'none'}};
 const health=p=>{const dl=p.days.filter(d=>d.status==='delayed'||d.status==='cancelled').length,pu=p.scenes.filter(x=>x.status==='pushed').length;return dl||pu>1?{t:'At risk',k:'warn',why:[dl?`${dl} day${dl>1?'s':''} delayed or cancelled`:'',pu?`${pu} scene${pu>1?'s':''} pushed`:''].filter(Boolean).join(', ')}:{t:'On target',k:'ok',why:'No delayed days, nothing pushed'}};
+const CFG=window.CLAPBOARD_CONFIG||{};const live=()=>!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+const sbf=(path,opt={})=>fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/'+path,{...opt,headers:{apikey:CFG.supabaseAnonKey,...(CFG.supabaseAnonKey.startsWith('eyJ')?{Authorization:'Bearer '+CFG.supabaseAnonKey}:{}),'Content-Type':'application/json',...(opt.headers||{})}});
+async function sendConfirm(x,me,status){if(!live()||!x.sid)return false;try{const r=await sbf('confirmations',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({sheet_id:x.sid,person_id:me.id,person_name:me.n,status,project:x.p,shoot_date:x.d.date})});return r.ok}catch(e){return false}}
+async function fetchConfirms(sid){if(!live())return null;try{const r=await sbf(`confirmations?sheet_id=eq.${encodeURIComponent(sid)}&select=person_id,status,created_at&order=created_at.desc`);if(!r.ok)return null;const m={};(await r.json()).forEach(x=>{if(!m[x.person_id])m[x.person_id]=x});return m}catch(e){return null}}
+const cfTxt=x=>{const t=new Date(x.created_at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return x.status==='cant'?{t:`Can't make it, ${t}`,k:'bad'}:{t:`Confirmed ${t}`,k:'ok'}};
 const scene=u=>D.scenes.find(s=>s.uid===u);
 const mentions=x=>esc(x).replace(/@(\w+)/g,(m,n)=>D.cast.some(c=>c.name.toLowerCase()===n.toLowerCase())?`<span class="mn">${m}</span>`:m);
 
@@ -642,12 +649,13 @@ function pasteSheet(){let found=[],bad=[];
 /* ----- Cast: detail, add, edit ----- */
 function castSheet(id){const c=cast(id),d=day(st.day),list=scenesOf(st.day).filter(s=>s.cast.includes(id));
  open(`<div class="shd"><div style="display:flex;align-items:center;gap:16px">${av(c,64)}<div><h2 style="margin:0">${esc(c.name)}</h2><span style="color:var(--mute)">as ${esc(c.role)}</span></div></div><button class="icb" id="ec" aria-label="Edit">${ic('pen',18)}</button></div>
- <div class="rows"><div class="row">${ic('clock')}Call<span class="r">${d.calls[id]||'Off today'}</span></div><div class="row">${ic('pin')}${esc(d.loc)}</div>${c.note?`<div class="row">${ic('lock')}<span>${esc(c.note)}<br><small style="color:var(--mute)">Private note, only ${esc(c.name)} sees it</small></span></div>`:''}
+ <div class="rows"><div class="row">${ic('clock')}Call<span class="r">${d.calls[id]||'Off today'}</span></div><div class="row" id="cfRow" hidden>${ic('check')}Link reply<span class="r" id="cfVal"></span></div><div class="row">${ic('pin')}${esc(d.loc)}</div>${c.note?`<div class="row">${ic('lock')}<span>${esc(c.note)}<br><small style="color:var(--mute)">Private note, only ${esc(c.name)} sees it</small></span></div>`:''}
  ${list.map(s=>`<button class="row" style="width:100%;text-align:left" data-s="${s.uid}"><span class="dot ${s.status}"></span>Sc ${esc(s.no)}, ${esc(s.title)}<span class="r">${s.time}</span></button>`).join('')}</div>
  ${d.calls[id]?(()=>{const a=attOf(d,id),i=attInfo(d,id),cur=a.out?'out':a.in?'in':'none';return `<div class="cs-sec" style="font-size:22px;display:flex;justify-content:space-between;align-items:center">On set today<span class="dpill ${i.k==='none'?'':i.k==='done'?'ok':i.k}">${i.t}</span></div>
  <div class="segc">${[['none','Not arrived'],['in','Arrived'],['out','Wrapped']].map(([v,l])=>`<button type="button" data-at="${v}" class="${cur===v?'on':''}">${l}</button>`).join('')}</div>
  ${a.in||a.out?`<div class="grid2" style="margin-top:12px">${a.in?`<label class="fld"><span>Arrived at</span><input type="time" id="atIn" value="${esc(a.in)}"></label>`:''}${a.out?`<label class="fld"><span>Wrapped at</span><input type="time" id="atOut" value="${esc(a.out)}"></label>`:''}</div>`:''}`})():''}`);
  $$('#sb [data-s]').forEach(b=>b.onclick=()=>sceneSheet(b.dataset.s));$('#ec').onclick=()=>castForm(id);
+ fetchConfirms(D.id+'_'+st.day).then(m=>{const x=m&&m[id],row=$('#cfRow');if(x&&row){const f=cfTxt(x);$('#cfVal').innerHTML=`<span class="dpill ${f.k}">${esc(f.t)}</span>`;row.hidden=false}});
  const setAtt=f=>{d.att=d.att||{};const a=d.att[id]=d.att[id]||{};f(a);if(!a.in&&!a.out)delete d.att[id];save();render(false);castSheet(id)};
  $$('#sb [data-at]').forEach(b=>b.onclick=()=>{const v=b.dataset.at;setAtt(a=>{if(v==='none'){delete a.in;delete a.out}else if(v==='in'){a.in=a.in||nowHM();delete a.out}else{a.in=a.in||d.calls[id];a.out=a.out||nowHM()}});say(v==='none'?`${c.name} marked not arrived`:v==='in'?`${c.name} arrived`:`${c.name} wrapped`)});
  const ai=$('#atIn'),ao=$('#atOut');if(ai)ai.onchange=()=>setAtt(a=>{a.in=ai.value});if(ao)ao.onchange=()=>setAtt(a=>{a.out=ao.value})}
@@ -701,10 +709,11 @@ function shareSheet(){const d=day(st.day),calls=Object.entries(d.calls).sort((a,
  <div class="link"><span>Whole call sheet, day ${dayNo(st.day)}</span><button id="cpAll">Copy link</button></div>
  <div class="two"><a class="gb" target="_blank" rel="noopener" href="${esc(wa(sheetText()+'\n\nOpen the sheet: '+shareUrl()))}">${ic('chat',18)}Send to unit</a><a class="gb" href="#callsheet" id="seeCs">${ic('doc',18)}Preview</a></div>
  <div class="cs-sec" style="font-size:22px">Send each person their day</div>
- ${calls.length?calls.map(([id,t])=>{const c=cast(id);return `<div class="row">${av(c,32)}<span>${esc(c.name)}<br><small style="color:var(--mute)">call ${t}${c.note?', has a private note':''}</small></span><span class="r" style="display:flex;gap:6px"><button class="icb" data-cp="${id}" aria-label="Copy link for ${esc(c.name)}">${ic('copy',16)}</button><a class="icb wab" target="_blank" rel="noopener" href="${esc(wa(personMsg(id)))}" aria-label="Send ${esc(c.name)} on WhatsApp">${ic('chat',16)}</a></span></div>`}).join(''):'<p class="sub2">No cast called on this day yet.</p>'}
+ ${calls.length?calls.map(([id,t])=>{const c=cast(id);return `<div class="row">${av(c,32)}<span>${esc(c.name)}<br><small style="color:var(--mute)">call ${t}${c.note?', has a private note':''}</small><span class="cfm" id="cf-${id}"></span></span><span class="r" style="display:flex;gap:6px"><button class="icb" data-cp="${id}" aria-label="Copy link for ${esc(c.name)}">${ic('copy',16)}</button><a class="icb wab" target="_blank" rel="noopener" href="${esc(wa(personMsg(id)))}" aria-label="Send ${esc(c.name)} on WhatsApp">${ic('chat',16)}</a></span></div>`}).join(''):'<p class="sub2">No cast called on this day yet.</p>'}
  <div class="cs-sec" style="font-size:22px">Team on ${esc(D.name)}</div>
  <div class="rows" style="margin-top:0">${team.map(p=>`<div class="row"><span class="face ${p.live?'live':''}" style="background:${p.c};margin:0;box-shadow:0 0 0 2.5px var(--s1)">${p.i}</span><span>${p.n}<br><small style="color:var(--mute)">${p.role}</small></span><span class="r">${p.acc}</span></div>`).join('')}</div>
- <p class="credit">Share links and WhatsApp work for real. Team roles, presence and confirmations reaching the AD need a backend, so they are simulated here.</p>`);
+ <p class="credit">${live()?'Live: confirmations from personal links appear here (Supabase).':'Share links and WhatsApp work for real. Confirmations reach the AD when live sync is set up; team roles and presence are simulated.'}</p>`);
+ fetchConfirms(D.id+'_'+st.day).then(m=>{if(!m)return;for(const[pid,x] of Object.entries(m)){const el=document.getElementById('cf-'+pid);if(el){const f=cfTxt(x);el.innerHTML=`<span class="dpill ${f.k}">${esc(f.t)}</span>`}}});
  $('#cpAll').onclick=()=>copyText(shareUrl(),'Link copied');$('#seeCs').onclick=close;
  $$('#sb [data-cp]').forEach(b=>b.onclick=()=>copyText(shareUrl(b.dataset.cp),`Link for ${cast(b.dataset.cp).name} copied`))}
 function plugSheet(q){open(`${sheetHead('Same answers, anywhere')}<div class="wa"><div class="q">${esc(q)}</div><div class="a">${esc(whatsapp(q))}</div></div>
@@ -803,7 +812,7 @@ function sharedV(){let x;try{x=b64d(location.hash.slice(4))}catch(e){return `<di
  <div class="eyebrow">Day ${x.n} of ${x.of}, ${fd(d.date,{weekday:'long',day:'numeric',month:'long'})}</div>
  ${me?`<div class="eyebrow" style="margin-top:20px;color:var(--ink)">${esc(me.n)}, your call</div><h1 class="display call">${esc(me.t)}</h1><div class="eyebrow">General call ${esc(d.call)}</div>`:`<div class="eyebrow" style="margin-top:20px">General call</div><h1 class="display call">${esc(d.call)}</h1>`}
  ${d.status==='delayed'?`<div class="late">Running ${d.delay} min late. Expect calls ${d.delay} min later.</div>`:d.status==='cancelled'?`<div class="late bad">This shoot day is cancelled</div>`:''}${locLink(d)}
- ${me?`<div class="two" style="margin-top:22px"><button class="lb" id="conf">${ic('check',18)}Confirm</button><a class="gb" target="_blank" rel="noopener" href="${esc(gcalUrl(x,me))}">${ic('calendar',18)}Add to calendar</a></div>${me.note?`<div class="pnote">${ic('lock',16)}<span><b>Note for you</b>${esc(me.note)}</span></div>`:''}<div class="cs-sec">Your scenes</div>${mine.sort(byT).map(row).join('')||'<p class="eyebrow">No scenes listed for you.</p>'}`:''}
+ ${me?`<div class="two" style="margin-top:22px"><button class="lb" id="conf">${ic('check',18)}Confirm</button><a class="gb" target="_blank" rel="noopener" href="${esc(gcalUrl(x,me))}">${ic('calendar',18)}Add to calendar</a></div><button class="backlink" id="cant" style="margin-top:12px">Can't make it? Tell the AD</button>${me.note?`<div class="pnote">${ic('lock',16)}<span><b>Note for you</b>${esc(me.note)}</span></div>`:''}<div class="cs-sec">Your scenes</div>${mine.sort(byT).map(row).join('')||'<p class="eyebrow">No scenes listed for you.</p>'}`:''}
  ${mapBox(d)}
  <div class="cs-sec">Cast</div>${x.cast.sort(byT).map(c=>`<div class="csr ${c.me?'meRow':''}"><time>${esc(c.t)}</time><span><b>${esc(c.n)}</b><small>as ${esc(c.r)}</small></span><span></span></div>`).join('')}
  <div class="cs-sec">${me?'Full day':'Scenes'}</div>${x.sc.sort(byT).map(row).join('')}
@@ -861,7 +870,8 @@ function render(animate=true){if(!day(st.day))st.day=sortedDays()[0].id;const r=
  const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
  on('dayBtn',daySheet);on('projBtn',projectSheet);on('shareBtn',shareSheet);on('addFirst',()=>sceneForm());on('pasteFirst',pasteSheet);on('shareFirst',shareSheet);on('pasteS',pasteSheet);on('openDecided',decidedSheet);on('editMe',meForm);on('replayIntro',()=>intro(0));on('resetAll',()=>{ALL=fresh();D=ALL.projects[0];setDemo();st.day=D.days[0].id;st.chat=[];st.ci=0;save();location.hash='today';render();say('Sample data restored')});$$('[data-det]').forEach(b=>b.onclick=e=>{e.stopPropagation();sceneSheet(b.dataset.det)});on('csShare',shareSheet);on('prt',()=>{try{window.print()}catch(e){say('Printing is blocked here')}});
  on('restorePushed',()=>{filtered().forEach(x=>{if(x.status==='pushed')x.status='pending'});save();render(false);say('Pushed scenes are back on the deck')});bindBack();
- on('conf',()=>{try{localStorage.setItem('clapboard:conf:'+location.hash.slice(-24),'1')}catch(e){}$('#conf').innerHTML=ic('check',18)+'Confirmed';$('#conf').classList.add('done');say('Confirmed. With live sync on, the AD sees this instantly.')});on('addS',()=>sceneForm());on('addC',()=>castForm());
+ const reply=async st2=>{let x,me;try{x=b64d(location.hash.slice(4));me=x.cast.find(c=>c.me)}catch(e){}if(!me)return;const ok=await sendConfirm(x,me,st2);try{localStorage.setItem('clapboard:conf:'+location.hash.slice(-24),st2)}catch(e){}if(st2==='confirmed'){$('#conf').innerHTML=ic('check',18)+'Confirmed';$('#conf').classList.add('done')}say(ok?(st2==='confirmed'?'Confirmed. Your AD can see it now.':'Sent. Your AD will see you cannot make it.'):(st2==='confirmed'?'Confirmed on this phone. Live sync is not set up here.':'Noted on this phone. Live sync is not set up here.'))};
+ on('conf',()=>reply('confirmed'));on('cant',()=>reply('cant'));on('addS',()=>sceneForm());on('addC',()=>castForm());
  const sg=$('#segs');if(sg)requestAnimationFrame(()=>requestAnimationFrame(()=>sg.classList.add('go')));
  on('hintOk',()=>{try{localStorage.setItem('clapboard:hint','1')}catch(e){}$('#hint').remove()});
  if(r==='mydays')$$('[data-pj]').forEach(b=>b.onclick=()=>{switchTo(b.dataset.pj,b.dataset.dy);location.hash='today'});

@@ -58,6 +58,7 @@ Global tools have already solved the personal, trackable call sheet over email a
 | Swipe between scenes, tap to mark | Swiping only moves between scenes, so nothing is marked by accident. Tapping opens the scene, where Shot, To shoot and Push live, so changing your mind is one tap |
 | Day status and moves | A day is On time, Delayed by X minutes, Wrapped or Cancelled. Moving a day logs the old date, new date and reason. The status travels into share links |
 | A profile above projects | Name, role, a calendar of every shoot day across projects, and settings. It is person-level, so it sits outside the five project tabs |
+| Supabase only for confirmations (POC) | The one loop that has to be live is "did my actor confirm?". One table, plain REST calls, no SDK; if it isn't configured the app runs fully in the browser. Setup is in `DEPLOY.md` and `supabase/schema.sql` |
 | A four-slide intro, once | Explains the day view, scenes, personal links and Ask with small looping animations; replayable from the profile |
 | Projects as a layer above days | ADs and crew often work on more than one film. My days lists every call across projects |
 | 24-hour times | "6:30" and "18:30" must never be confused on a call sheet |
@@ -90,7 +91,7 @@ The shared view is driven by the `#cs=` link, a base64-encoded JSON payload.
 
 ## What I cut
 
-- **A backend.** So confirmations don't reach the AD yet, and team presence is simulated.
+- **A full backend.** For this POC I used free Supabase credits to wire one table, so replies from personal links (Confirm, Can't make it) reach the AD live. Projects, scenes and cast still save in the browser, and team presence is simulated.
 - **Real WhatsApp Business messages.** The app uses share links that open WhatsApp instead.
 - **Parking, hospital, weather, and sunrise or sunset.** None of these appear on the sheet yet.
 - **Department call times and crew lists.**
@@ -100,7 +101,7 @@ The shared view is driven by the `#cs=` link, a base64-encoded JSON payload.
 ## What I'd do next
 
 1. Interview two ADs and one cast coordinator, and test the share and confirm loop on a real shoot day.
-2. Add a small backend, so confirmations, reminders and change alerts reach the AD live.
+2. Grow the Supabase POC into the real backend: projects and days synced across devices, signed personal links, and reminders and change alerts.
 3. Move delivery to the WhatsApp Business Platform, with reminder rules: two hours after publishing, at 10 pm, and 90 minutes before each call.
 4. Add department calls, parking and hospital, weather, and Malayalam and other Indian languages.
 5. Split Clapboard's single file into modules, and port the base app's tests to it.

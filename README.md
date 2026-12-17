@@ -1,4 +1,4 @@
-# Call sheet
+# Clapboard
 
 A tiny call sheet app for a single shoot day. Enter the date, location and general call, add scenes and cast, then send one link that opens a clean, phone-first sheet. No sign-in, no database.
 
@@ -48,6 +48,10 @@ Set these in Vercel (Project settings, Environment Variables):
 | `LLM_MODEL` | `gpt-4o-mini`, `llama3.1` |
 
 Without these, the app still works: the parser handles the paste and the endpoint answers 501.
+
+## Deploy and live sync
+
+Steps for GitHub, Vercel and the optional Supabase confirmations POC are in [DEPLOY.md](./DEPLOY.md).
 
 ## Run locally
 ```bash
