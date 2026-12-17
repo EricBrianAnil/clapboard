@@ -55,7 +55,10 @@ Global tools have already solved the personal, trackable call sheet over email a
 | WhatsApp as the delivery channel | It is where Indian crews already coordinate. The app stays the source of truth, so changes don't get buried in a group |
 | Rule-based paste and Ask, AI only as a fallback | Most scene lists follow a pattern a parser reads instantly, for free and testably. The base app calls an LLM only for lines the parser can't read, through any OpenAI-compatible endpoint, so a self-hosted model works too |
 | Bottom sheets instead of new pages | Editing keeps the day in view underneath |
-| A swipe deck for marking scenes | Right for shot, left for push, with labelled buttons, undo and a way to bring any scene back |
+| Swipe between scenes, tap to mark | Swiping only moves between scenes, so nothing is marked by accident. Tapping opens the scene, where Shot, To shoot and Push live, so changing your mind is one tap |
+| Day status and moves | A day is On time, Delayed by X minutes, Wrapped or Cancelled. Moving a day logs the old date, new date and reason. The status travels into share links |
+| A profile above projects | Name, role, a calendar of every shoot day across projects, and settings. It is person-level, so it sits outside the five project tabs |
+| A four-slide intro, once | Explains the day view, scenes, personal links and Ask with small looping animations; replayable from the profile |
 | Projects as a layer above days | ADs and crew often work on more than one film. My days lists every call across projects |
 | 24-hour times | "6:30" and "18:30" must never be confused on a call sheet |
 

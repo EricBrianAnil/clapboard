@@ -117,7 +117,7 @@ a.loca .dir{display:inline-flex;align-items:center;gap:2px;color:var(--lime);fon
 .pnote b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}.pnote svg.ic{color:var(--lime);margin-top:3px}
 .csr.meRow time,.csr.meRow b{color:var(--lime)}
 #conf.done{background:var(--live)}
-a.icb{text-decoration:none}.icb.wa{background:rgba(37,211,102,.16);color:#25d366}
+a.icb{text-decoration:none}.icb.wab{background:rgba(37,211,102,.16);color:#25d366}
 .li .chip{height:32px;padding:0 12px;font-size:13px}
 @media print{
  html,body{overflow:visible!important;background:#fff!important}
@@ -149,6 +149,68 @@ a.icb{text-decoration:none}.icb.wa{background:rgba(37,211,102,.16);color:#25d366
 .deck .card h3,.deck .card .meta,.deck .card time,.deck .card .n{flex-shrink:0}
 .deck .card h3.long{-webkit-line-clamp:3;margin-top:10px}
 .deck .card .meta{margin-top:12px}
+
+.dayrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dpill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700}
+.dpill.ok{background:rgba(54,217,138,.14);color:var(--live)}.dpill.warn{background:rgba(245,197,66,.16);color:var(--sun)}.dpill.bad{background:rgba(255,90,71,.16);color:var(--red)}
+.late{margin-top:6px;color:var(--sun);font-weight:600;font-size:14px}.late.bad{color:var(--red)}
+a.dlink{display:inline-flex;align-items:center;gap:2px;color:var(--lime);font-weight:600;font-size:13px;text-decoration:none;margin-left:auto}
+.lr{display:flex;align-items:center;gap:12px}
+.icb.dirb{width:34px;height:34px;background:var(--s1);color:var(--lime)}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;padding:2px 22px 8px;scroll-padding-inline:22px}
+.car::-webkit-scrollbar{display:none}
+.ccard{flex:0 0 calc(100% - 28px);scroll-snap-align:start;min-height:340px;border-radius:30px;padding:22px;background:linear-gradient(170deg,#2a2729,#1b191a 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);display:flex;flex-direction:column;cursor:pointer;transition:transform .25s var(--spring)}
+.ccard:active{transform:scale(.98)}
+.ccard.shot{box-shadow:inset 0 0 0 1.5px rgba(54,217,138,.45)}.ccard.pushed{box-shadow:inset 0 0 0 1.5px rgba(245,197,66,.45)}
+.ctop{display:flex;justify-content:space-between;align-items:center}.ctop time{color:var(--mute);font-size:14px;font-weight:500}
+.ccard .n{font-family:var(--serif);font-size:88px;line-height:.85;color:var(--cream);margin-top:16px}
+.ccard h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin:12px 0 0;color:var(--cream)}
+.ccard h3.long{font-family:var(--sans);font-size:16px;line-height:1.5;font-weight:500;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ccard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.ccard .foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between}
+.ccard .avs .av{box-shadow:0 0 0 3px #1e1c1d}
+.tapk{display:inline-flex;align-items:center;gap:2px;color:var(--mute);font-size:13px;font-weight:600}
+.cnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px;color:var(--mute);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.segc.s4 button{font-size:13px;padding:0 4px}
+.prof{display:flex;align-items:center;gap:16px;margin-top:4px}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.stats3 div{background:var(--s1);border-radius:20px;padding:14px}.stats3 b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--cream);line-height:1}.stats3 small{color:var(--mute);font-size:12px}
+.setl{display:flex;flex-direction:column;background:var(--s1);border-radius:22px;padding:4px 16px}
+.setl button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:15px 0;text-align:left;font-weight:600;border-bottom:1px solid var(--line)}
+.setl button:last-child{border-bottom:0}.setl svg.ic:last-child{color:var(--dim)}
+.intro h2{margin-top:6px!important}
+.stagey{position:relative;height:210px;border-radius:26px;background:radial-gradient(60% 70% at 50% 0%,rgba(227,248,83,.12),transparent 70%),var(--s2);overflow:hidden;margin-top:2px}
+.idots{display:flex;gap:6px;justify-content:center;margin:16px 0 10px}.idots i{width:6px;height:6px;border-radius:6px;background:var(--s3);transition:width .3s var(--spring)}.idots i.on{width:22px;background:var(--lime)}
+.m-call{position:absolute;left:28px;top:26px;font-family:var(--serif);font-size:64px;line-height:1;color:var(--cream);animation:mUp 3.6s var(--ease) infinite}
+.m-sub{position:absolute;left:30px;top:96px;color:var(--mute);font-size:13px;animation:mUp 3.6s var(--ease) infinite .1s}
+.m-now{position:absolute;left:24px;right:24px;bottom:22px;height:50px;border-radius:16px;background:var(--lime);color:var(--on);display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:700;font-size:14px;animation:mSlide 3.6s var(--spring) infinite}
+.m-now i{width:8px;height:8px;border-radius:50%;background:var(--on);animation:beat 1s infinite}
+@keyframes mUp{0%{opacity:0;transform:translateY(10px)}12%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes mSlide{0%,18%{opacity:0;transform:translateY(40px)}32%,85%{opacity:1;transform:none}100%{opacity:0}}
+.m-track{position:absolute;left:34px;top:34px;display:flex;gap:14px;animation:mTrack 4.8s var(--ease) infinite}
+.m-card{flex:none;width:150px;height:140px;border-radius:20px;background:var(--s1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.m-card b{font-family:var(--serif);font-weight:400;font-size:52px;line-height:.9;color:var(--cream)}.m-card span{font-size:12px;font-weight:700;color:var(--mute)}
+.m-card:nth-child(-n+2) span{color:var(--live)}
+@keyframes mTrack{0%,18%{transform:none}30%,48%{transform:translateX(-164px)}60%,78%{transform:translateX(-328px)}92%,100%{transform:none}}
+.m-finger{position:absolute;top:150px;left:60%;width:26px;height:26px;border-radius:50%;background:rgba(242,234,223,.85);box-shadow:0 0 0 8px rgba(242,234,223,.18);animation:mFinger 4.8s var(--ease) infinite}
+@keyframes mFinger{0%,16%{opacity:0;transform:none}20%{opacity:1}30%{opacity:1;transform:translateX(-90px)}34%{opacity:0;transform:translateX(-90px)}46%{opacity:0;transform:none}50%{opacity:1}60%{opacity:1;transform:translateX(-90px)}64%,100%{opacity:0;transform:translateX(-90px)}}
+.m-link{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:14px;background:#005c4b;color:#e9edef;font-size:13px;font-weight:600;animation:mFly 4.2s var(--ease) infinite}
+@keyframes mFly{0%{opacity:0;transform:translateY(-6px)}10%,28%{opacity:1;transform:none}40%,100%{opacity:0;transform:translate(110px,60px) scale(.6)}}
+.m-phone{position:absolute;right:34px;top:18px;width:150px;height:176px;border-radius:24px;background:var(--bg);box-shadow:0 0 0 4px #2f2c2e;padding:16px 14px;display:flex;flex-direction:column;animation:mPhone 4.2s var(--ease) infinite}
+.m-phone small{color:var(--mute);font-size:11px}.m-phone b{font-family:var(--serif);font-weight:400;font-size:44px;color:var(--cream);line-height:1;margin-top:4px}
+.m-conf{margin-top:auto;height:34px;border-radius:12px;background:var(--lime);color:var(--on);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;animation:mConf 4.2s var(--ease) infinite}
+.m-conf svg.ic{width:13px;height:13px;stroke-width:3}
+@keyframes mPhone{0%,30%{opacity:.35;transform:scale(.96)}42%,100%{opacity:1;transform:none}}
+@keyframes mConf{0%,66%{background:var(--lime)}72%,100%{background:var(--live)}}
+.m-bubble{position:absolute;right:24px;top:24px;max-width:78%;padding:10px 14px;border-radius:18px 18px 6px 18px;background:var(--s3);font-weight:600;font-size:14px}
+.m-type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;animation:mType 4.4s steps(24) infinite}
+@keyframes mType{0%{width:0}40%,100%{width:24ch}}
+.m-res{position:absolute;left:24px;right:24px;top:86px;height:46px;border-radius:14px;background:var(--s1);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;opacity:0;animation:mRes 4.4s var(--ease) infinite}
+.m-res.r2{top:140px;animation-delay:.15s}.m-res span{font-family:var(--serif);font-size:20px;color:var(--cream)}
+@keyframes mRes{0%,45%{opacity:0;transform:translateY(8px)}55%,92%{opacity:1;transform:none}100%{opacity:0}}
+.row .r{display:flex;align-items:center}
+a.icb{display:grid;place-items:center;vertical-align:middle}
+.icb.wab svg.ic{transform:translate(.5px,-.5px)}
 </style>
 </head>
 <body>
@@ -446,7 +508,7 @@ const mapBox=d=>`<a class="map mapc" href="${esc(mapsUrl(d))}" target="_blank" r
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
-function payload(meId){const d=day(st.day);return{v:1,p:D.name,col:D.color,n:dayNo(st.day),of:D.days.length,d:{date:d.date,loc:d.loc,call:d.call,map:d.map||''},
+function payload(meId){const d=day(st.day);return{v:1,p:D.name,col:D.color,n:dayNo(st.day),of:D.days.length,d:{date:d.date,loc:d.loc,call:d.call,map:d.map||'',status:d.status||'on',delay:d.delay||0},
  cast:Object.entries(d.calls).map(([id,t])=>{const c=cast(id);return{n:c.name,r:c.role,t,me:id===meId?1:0,note:id===meId?(c.note||''):''}}),
  sc:scenesOf(st.day).map(x=>({no:x.no,t:x.time,d:x.dur||60,x:x.title,ie:x.ie,set:x.set||'',c:x.cast.map(id=>cast(id).name)}))}}
 const shareUrl=meId=>location.origin+location.pathname+'#cs='+b64e(payload(meId));
@@ -454,6 +516,14 @@ const personMsg=id=>{const d=day(st.day);return `${D.name}, ${fd(d.date,{weekday
 const gcalUrl=(x,me)=>{const ds=x.d.date.replace(/-/g,''),a=ds+'T'+me.t.replace(':','')+'00',b=ds+'T'+addM(me.t,60).replace(':','')+'00';return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.p+' call, day '+x.n)+'&dates='+a+'/'+b+'&ctz=Asia/Kolkata&location='+encodeURIComponent(x.d.loc)+'&details='+encodeURIComponent('General call '+x.d.call)};
 const copyText=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch(e){say('Copy is blocked here. Use the WhatsApp button instead.')}};
 window.goBack=()=>{if(st.nav>0)history.back();else location.hash='today'};
+const ST={on:['On time','ok'],delayed:['Delayed','warn'],wrapped:['Wrapped','ok'],cancelled:['Cancelled','bad']};
+const dayStatus=d=>{const k=d.status||'on';return k==='delayed'?`Delayed ${d.delay||15} min`:ST[k][0]};
+const dPill=d=>`<span class="dpill ${ST[d.status||'on'][1]}">${dayStatus(d)}</span>`;
+const logIt=(d,t)=>{(d.log=d.log||[]).push({t,at:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})})};
+const sceneMaps=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((s.set?s.set+', ':'')+(day(s.day)?.loc||''));
+const stp=s=>s.status==='shot'?'<span class="pill ok">Shot</span>':s.status==='pushed'?'<span class="pill warn">Pushed</span>':'<span class="pill">To shoot</span>';
+const introSeen=()=>{try{return localStorage.getItem('clapboard:intro')==='1'}catch(e){return true}};
+const seenIntro=()=>{try{localStorage.setItem('clapboard:intro','1')}catch(e){}};
 const scene=u=>D.scenes.find(s=>s.uid===u);
 const mentions=x=>esc(x).replace(/@(\w+)/g,(m,n)=>D.cast.some(c=>c.name.toLowerCase()===n.toLowerCase())?`<span class="mn">${m}</span>`:m);
 
@@ -506,7 +576,7 @@ const sheetHead=(t,act='')=>`<div class="shd"><h2>${t}</h2>${act}</div>`;
 function sceneSheet(u){const s=scene(u),d=day(s.day);
  open(`<div class="shd"><div class="n">${esc(s.no)}</div><button class="icb" id="ed" aria-label="Edit scene">${ic('pen',18)}</button></div><h2 class="${s.title.length>60?'long':''}">${esc(s.title)}</h2>
  <div class="rows"><div class="row">${ic('clock')}${s.time||'No time'}${s.time?' to '+addM(s.time,s.dur||60):''}<span class="r">${fd(d.date)}</span></div>
- <div class="row">${ic('pin')}${esc(s.set||d.loc)}<span class="r">${s.ie}, ${s.dn}</span></div>
+ <div class="row">${ic('pin')}<span>${esc(s.set||d.loc)}<br><small style="color:var(--mute)">${s.ie==='INT'?'Inside':'Outside'}, ${s.dn}</small></span><a class="dlink r" href="${esc(sceneMaps(s))}" target="_blank" rel="noopener">Directions${ic('chev',14)}</a></div>
  ${s.cast.map(c=>`<div class="row">${av(cast(c),30)}${esc(cast(c).name)}<span class="r">call ${d.calls[c]||'not set'}</span></div>`).join('')}</div>
  <div class="stseg">${[['shot','check','Shot'],['pending','circle','To shoot'],['pushed','right','Push']].map(([v,i,l])=>`<button class="${v} ${s.status===v?'on':''}" data-v="${v}">${ic(i,18)}${l}</button>`).join('')}</div>
  <label class="fld" style="margin-top:18px"><span>Scene note</span><textarea id="snote" style="height:96px" placeholder="Continuity, props, anything for this scene">${esc(s.note||'')}</textarea></label>
@@ -562,10 +632,23 @@ function castForm(id){const c=id?cast(id):{name:'',role:''},d=day(st.day),others
   if(call)d.calls[cid]=call;else delete d.calls[cid];save();close();render(false);say(id?`${name} saved`:`${name} added`)}}
 
 /* ----- Day: switch, edit, add, reset ----- */
-function daySheet(){open(`${sheetHead('Shoot days',`<button class="plus" id="addD" aria-label="Add shoot day">${ic('plus')}</button>`)}<div style="margin-top:10px">${sortedDays().map((d,i)=>`<button class="opt" data-d="${d.id}"><span class="display" style="font-size:34px;width:40px">${i+1}</span><span><b style="display:block">${fd(d.date)}</b><small style="color:var(--mute)">${esc(d.loc||'No location')}</small></span><span class="ck ${st.day===d.id?'on':''}">${st.day===d.id?ic('check',14):''}</span></button>`).join('')}</div>
- <div class="two" style="margin-top:14px"><button class="gb" id="editD">${ic('pen',18)}Edit day ${dayNo(st.day)}</button><button class="gb" id="rs">${ic('reset',18)}Reset sample</button></div>`);
- $$('#sb [data-d]').forEach(b=>b.onclick=()=>{st.day=b.dataset.d;close();render()});$('#addD').onclick=()=>dayForm();$('#editD').onclick=()=>dayForm(st.day);
- $('#rs').onclick=()=>{ALL=fresh();D=ALL.projects[0];setDemo();st.day=D.days[0].id;st.chat=[];save();close();render();say('Sample data restored')}}
+function daySheet(){const d=day(st.day),k=d.status||'on';
+ open(`${sheetHead('Shoot days',`<button class="plus" id="addD" aria-label="Add shoot day">${ic('plus')}</button>`)}<div style="margin-top:10px">${sortedDays().map((x,i)=>`<button class="opt" data-d="${x.id}"><span class="display" style="font-size:34px;width:40px">${i+1}</span><span><b style="display:block">${fd(x.date)}</b><small style="color:var(--mute)">${esc(x.loc||'No location')}${(x.status||'on')!=='on'?', '+dayStatus(x):''}</small></span><span class="ck ${st.day===x.id?'on':''}">${st.day===x.id?ic('check',14):''}</span></button>`).join('')}</div>
+ <div class="cs-sec" style="font-size:22px">Day ${dayNo(st.day)} status</div>
+ <div class="segc s4">${Object.keys(ST).map(v=>`<button type="button" data-ds="${v}" class="${k===v?'on':''}">${ST[v][0]}</button>`).join('')}</div>
+ ${k==='delayed'?`<div class="pick" style="margin-top:10px">${[15,30,45,60,90].map(m=>`<button type="button" data-dl="${m}" class="${(d.delay||15)===m?'on':''}" style="padding:0 14px">${m} min</button>`).join('')}</div>`:''}
+ <div class="two" style="margin-top:12px"><button class="gb" id="moveD">${ic('calendar',18)}Move date</button><button class="gb" id="editD">${ic('pen',18)}Edit day</button></div>
+ ${(d.log||[]).length?`<div class="cs-sec" style="font-size:20px">Day log</div><div class="rows" style="margin-top:0">${d.log.slice().reverse().map(x=>`<div class="row"><span>${esc(x.t)}</span><span class="r" style="font-size:13px">${esc(x.at)}</span></div>`).join('')}</div>`:''}`);
+ $$('#sb [data-d]').forEach(b=>b.onclick=()=>{st.day=b.dataset.d;st.ci=0;close();render()});$('#addD').onclick=()=>dayForm();$('#editD').onclick=()=>dayForm(st.day);
+ $$('#sb [data-ds]').forEach(b=>b.onclick=()=>{const v=b.dataset.ds;if(v===k)return;d.status=v;if(v==='delayed')d.delay=d.delay||15;logIt(d,'Marked '+dayStatus(d).toLowerCase());save();render(false);daySheet()});
+ $$('#sb [data-dl]').forEach(b=>b.onclick=()=>{d.delay=+b.dataset.dl;logIt(d,'Delay set to '+d.delay+' min');save();render(false);daySheet()});
+ $('#moveD').onclick=moveForm}
+function moveForm(){const d=day(st.day);
+ open(`${sheetHead('Move day '+dayNo(st.day))}<form class="form" id="mf"><label class="fld"><span>New date</span><input type="date" name="date" value="${esc(d.date)}"></label><label class="fld"><span>Reason (goes in the day log)</span><input name="why" placeholder="Rain, location permission"></label><p class="err" id="er"></p><button class="lb">Move day</button></form>`);
+ $('#mf').onsubmit=e=>{e.preventDefault();const nd=e.target.elements.date.value,why=e.target.elements.why.value.trim();
+  if(!nd||nd===d.date){$('#er').textContent='Pick a different date.';return}
+  if(D.days.some(x=>x.date===nd&&x.id!==d.id)){$('#er').textContent='There is already a shoot day on that date.';return}
+  logIt(d,`Moved from ${fd(d.date)} to ${fd(nd)}${why?', '+why:''}`);d.date=nd;st.cal=nd;st.month=nd.slice(0,7);save();close();render();say(`Day moved to ${fd(nd)}`)}}
 function dayForm(id){const d=id?day(id):{date:'',loc:'',call:''};
  open(`${sheetHead(id?`Edit day ${dayNo(id)}`:'New shoot day')}<form class="form" id="df"><label class="fld"><span>Date</span><input type="date" name="date" value="${esc(d.date)}"></label>
  <label class="fld"><span>Location</span><input name="loc" value="${esc(d.loc)}" placeholder="Fort Kochi jetty"></label><label class="fld"><span>General call</span><input type="time" name="call" value="${esc(d.call)}"></label><label class="fld"><span>Map link (optional, else we search the location)</span><input name="map" value="${esc(d.map||'')}" placeholder="https://maps.app.goo.gl/..."></label>
@@ -585,7 +668,7 @@ function shareSheet(){const d=day(st.day),calls=Object.entries(d.calls).sort((a,
  <div class="link"><span>Whole call sheet, day ${dayNo(st.day)}</span><button id="cpAll">Copy link</button></div>
  <div class="two"><a class="gb" target="_blank" rel="noopener" href="${esc(wa(sheetText()+'\n\nOpen the sheet: '+shareUrl()))}">${ic('chat',18)}Send to unit</a><a class="gb" href="#callsheet" id="seeCs">${ic('doc',18)}Preview</a></div>
  <div class="cs-sec" style="font-size:22px">Send each person their day</div>
- ${calls.length?calls.map(([id,t])=>{const c=cast(id);return `<div class="row">${av(c,32)}<span>${esc(c.name)}<br><small style="color:var(--mute)">call ${t}${c.note?', has a private note':''}</small></span><span class="r" style="display:flex;gap:6px"><button class="icb" data-cp="${id}" aria-label="Copy link for ${esc(c.name)}">${ic('copy',16)}</button><a class="icb wa" target="_blank" rel="noopener" href="${esc(wa(personMsg(id)))}" aria-label="Send ${esc(c.name)} on WhatsApp">${ic('chat',16)}</a></span></div>`}).join(''):'<p class="sub2">No cast called on this day yet.</p>'}
+ ${calls.length?calls.map(([id,t])=>{const c=cast(id);return `<div class="row">${av(c,32)}<span>${esc(c.name)}<br><small style="color:var(--mute)">call ${t}${c.note?', has a private note':''}</small></span><span class="r" style="display:flex;gap:6px"><button class="icb" data-cp="${id}" aria-label="Copy link for ${esc(c.name)}">${ic('copy',16)}</button><a class="icb wab" target="_blank" rel="noopener" href="${esc(wa(personMsg(id)))}" aria-label="Send ${esc(c.name)} on WhatsApp">${ic('chat',16)}</a></span></div>`}).join(''):'<p class="sub2">No cast called on this day yet.</p>'}
  <div class="cs-sec" style="font-size:22px">Team on ${esc(D.name)}</div>
  <div class="rows" style="margin-top:0">${team.map(p=>`<div class="row"><span class="face ${p.live?'live':''}" style="background:${p.c};margin:0;box-shadow:0 0 0 2.5px var(--s1)">${p.i}</span><span>${p.n}<br><small style="color:var(--mute)">${p.role}</small></span><span class="r">${p.acc}</span></div>`).join('')}</div>
  <p class="credit">Share links and WhatsApp work for real. Team roles, presence and confirmations reaching the AD need a backend, so they are simulated here.</p>`);
@@ -597,12 +680,12 @@ function plugSheet(q){open(`${sheetHead('Same answers, anywhere')}<div class="wa
 /* ================= Screens ================= */
 const header=()=>`<div class="top"><button class="brand press" id="projBtn" aria-label="Switch project"><span class="mk" style="background:${D.color}">${ic('clap')}</span><span class="bt"><small>Clapboard</small><b>${esc(D.name)}</b></span><span class="ud">${ic('updown',16)}</span></button>
  <div class="who"><button class="faces" id="shareBtn" aria-label="Share">${(D.team||PEOPLE).map(p=>`<span class="face ${p.live?'live':''}" style="background:${p.c}">${p.i}</span>`).join('')}</button></div></div>`;
-const dayLine=()=>{const d=day(st.day);return `<button class="dayb" id="dayBtn">Day ${dayNo(st.day)}, ${fd(d.date,{weekday:'long',day:'numeric',month:'long'})}${ic('down')}</button>`};
+const dayLine=()=>{const d=day(st.day);return `<div class="dayrow"><button class="dayb" id="dayBtn">Day ${dayNo(st.day)}, ${fd(d.date,{weekday:'short',day:'numeric',month:'short'})}${ic('down')}</button>${dPill(d)}</div>`};
 
 function today(){const d=day(st.day),l=scenesOf(st.day),sh=l.filter(s=>s.status==='shot').length,demo=st.day===DEMO;
  const now=demo?l.find(s=>s.time<=NOW&&addM(s.time,s.dur||60)>NOW&&s.status==='pending'):null,nxt=l.filter(s=>s.status==='pending'&&s!==now&&(!demo||s.time>NOW));
  const calls=Object.entries(d.calls).sort((a,b)=>a[1].localeCompare(b[1]));
- return `${header()}${dayLine()}<h1 class="display call">${esc(d.call)}</h1>${locLink(d)}
+ return `${header()}${dayLine()}<h1 class="display call">${esc(d.call)}</h1>${d.status==='delayed'?`<div class="late">Running ${d.delay||15} min late, expect ${addM(d.call,d.delay||15)}</div>`:d.status==='cancelled'?`<div class="late bad">This shoot day is cancelled</div>`:''}${locLink(d)}
  <div class="quick"><a class="chip" href="#callsheet">${ic('doc',16)}Call sheet</a><a class="chip" href="#notes">${ic('pen',16)}Day notes</a></div>
  ${l.length?`<div class="pbar"><div class="pl"><b>${sh} of ${l.length} scenes shot</b><span>${hm(l.filter(s=>s.status==='shot').reduce((a,s)=>a+(s.dur||60),0))} of ${hm(l.reduce((a,s)=>a+(s.dur||60),0))}</span></div><div class="ptrack" id="segs"><i style="--w:${sh/l.length*100}%"></i><i class="pu" style="--w:${l.filter(s=>s.status==='pushed').length/l.length*100}%"></i></div></div>`:`<div class="ready"><b>Get day ${dayNo(st.day)} ready</b><p>Three steps before you send the sheet.</p>${[[0,'Add the scenes','Type them in or paste the list you already have',`<div class="rbtns"><button class="chip lime" id="addFirst">${ic('plus',16)}Add scene</button><button class="chip" id="pasteFirst">${ic('paste',16)}Paste a list</button></div>`],[calls.length>0,'Call the cast',calls.length?`${calls.length} called`:'Set who comes in and when',`<a class="chip" href="#cast">${ic('users',16)}Cast</a>`],[0,'Share with the unit','Everyone gets their own link',`<button class="chip" id="shareFirst">${ic('share',16)}Share</button>`]].map(([ok,t,sub,act],i)=>`<div class="rstep"><span class="rn ${ok?'ok':''}">${ok?ic('check',14):i+1}</span><span><b>${t}</b><small>${sub}</small>${act}</span></div>`).join('')}</div>`}
  ${now?`<button class="now press" data-s="${now.uid}"><div class="h"><span class="tagnow"><i></i>Now rolling</span><span style="font-weight:600;font-size:13px">until ${addM(now.time,now.dur||60)}</span></div><div class="n">Sc ${esc(now.no)}</div><div class="t">${esc(now.title)}</div><div class="f">${avs(now.cast,30)}<span>${esc(now.set)}</span></div></button>`:''}
@@ -616,19 +699,17 @@ function scenesV(){const f=st.f,l=filtered(),c=(k,v,t)=>`<button class="chip ${f
  <div class="acts2"><button class="abtn lime" id="addS">${ic('plus',18)}Add scene</button><button class="abtn" id="pasteS">${ic('paste',18)}Paste a list</button></div><div class="flabel">Filter</div>
  <div class="chips"><button class="chip ${f.cast.length?'on':''}" id="castF">${ic('users',16)}${f.cast.length?f.cast.map(id=>esc(cast(id).name)).join(', '):'Cast'}</button>${c('ie','INT','Inside')}${c('ie','EXT','Outside')}${c('dn','Night','Night')}${st.mode==='list'?c('status','shot','Shot')+c('status','pushed','Pushed'):''}</div>
  ${st.mode==='deck'?deck(l):list(l)}`}
-function deck(l){const p=l.filter(s=>s.status==='pending');
- if(!p.length){if(!l.length)return `<div class="done"><div class="display">No scenes yet</div><p>Add one, or paste the day's list above.</p></div>`;const pu=l.filter(s=>s.status==='pushed');
-  return `<div class="done" style="padding:36px 10px 18px"><div class="display">All decided</div><p>${l.length-pu.length} shot, ${pu.length} pushed. Bring any scene back to the deck.</p>${pu.length?`<button class="lb" style="margin-top:16px" id="restorePushed">${ic('undo',18)}Bring back ${pu.length} pushed</button>`:''}</div>${decidedList(l)}`}
- const dec=l.length-p.length;
- return `<div class="deck" id="deck">${p.slice(0,3).reverse().map((s,i,a)=>{const k=a.length-1-i;return `<div class="card" data-id="${s.uid}" style="transform:translateY(${k*14}px) scale(${1-k*.05});opacity:${1-k*.3};z-index:${9-k}">
- <span class="stamp y">Shot</span><span class="stamp x">Push</span><time>${s.time} to ${addM(s.time,s.dur||60)}</time><div class="n">${esc(s.no)}</div><h3 class="${s.title.length>60?'long':''}">${esc(s.title)}</h3>
- <div class="meta"><span class="pill">${s.ie==='INT'?'Inside':'Outside'}</span>${s.set?`<span class="pill">${esc(s.set)}</span>`:''}<span class="pill">${s.dn}</span></div><div class="foot">${avs(s.cast,38)}<button class="det" data-det="${s.uid}">Details${ic('chev',14)}</button></div></div>`}).join('')}</div>
- <div class="acts"><div class="ab"><button class="rb x" id="no" aria-label="Push to later">${ic('right')}</button><span>Push</span></div><div class="ab"><button class="rb u" id="un" aria-label="Undo">${ic('undo')}</button><span>Undo</span></div><div class="ab"><button class="rb y" id="yes" aria-label="Mark shot">${ic('check')}</button><span>Shot</span></div></div><div class="count">${p.length} to go${dec?`<button class="backlink" id="openDecided">${dec} decided, bring one back</button>`:''}</div>${hintSeen()?'':`<div class="hint" id="hint"><div><b>Swipe the top card</b><p>Right when a scene is shot, left to push it. Tap a card for details.</p><button class="lb" id="hintOk">Got it</button></div></div>`}`}
+function deck(l){if(!l.length)return `<div class="done"><div class="display">No scenes yet</div><p>Add one, or paste the day's list above.</p></div>`;
+ const i=Math.min(st.ci||0,l.length-1),sh=l.filter(s=>s.status==='shot').length,pu=l.filter(s=>s.status==='pushed').length;
+ return `<div class="car" id="car">${l.map(s=>`<div class="ccard ${s.status}" role="button" tabindex="0" data-s="${s.uid}"><div class="ctop"><time>${s.time} to ${addM(s.time,s.dur||60)}</time>${stp(s)}</div><div class="n">${esc(s.no)}</div><h3 class="${s.title.length>60?'long':''}">${esc(s.title)}</h3>
+ <div class="meta"><span class="pill">${s.ie==='INT'?'Inside':'Outside'}</span>${s.set?`<span class="pill">${esc(s.set)}</span>`:''}<span class="pill">${s.dn}</span></div><div class="foot">${avs(s.cast,36)}<span class="tapk">Tap to mark${ic('chev',14)}</span></div></div>`).join('')}</div>
+ <div class="cnav"><button class="icb" id="cPrev" aria-label="Previous scene">${ic('left',18)}</button><span id="cIdx">${i+1} of ${l.length}</span><button class="icb" id="cNext" aria-label="Next scene">${ic('chev',18)}</button></div>
+ <div class="count">${sh} shot, ${pu} pushed, ${l.length-sh-pu} to shoot</div>`}
 const decidedList=l=>`<div class="list">${l.filter(s=>s.status!=='pending').map(s=>`<div class="li dl"><time>${s.time}</time><span><b>${esc(s.no)}  ${esc(s.title)}</b><small><span class="dot ${s.status}" style="display:inline-block;margin-right:6px"></span>${s.status==='shot'?'Shot':'Pushed'}</small></span><button class="chip" data-back="${s.uid}">${ic('undo',14)}Bring back</button></div>`).join('')}</div>`;
 function decidedSheet(){const l=filtered();open(`${sheetHead('Decided scenes')}<p class="sub2">Bring a scene back to the deck if it was marked by mistake or needs a reshoot.</p>${decidedList(l)}`);bindBack()}
 function bindBack(){$$('[data-back]').forEach(b=>b.onclick=()=>{const x=scene(b.dataset.back);x.status='pending';save();close();render(false);say(`Sc ${x.no} is back on the deck`)})}
 const hintSeen=()=>{try{return localStorage.getItem('clapboard:hint')==='1'}catch(e){return true}};
-function list(l){return l.length?`<div class="list">${l.map(s=>`<button class="li" data-s="${s.uid}"><time>${s.time}</time><span><b>${esc(s.no)}  ${esc(s.title)}</b><small>${esc(s.set||(s.ie==='INT'?'Inside':'Outside'))}</small></span><span class="dot ${s.status}"></span></button>`).join('')}</div>`:`<div class="done"><div class="display">Nothing here</div><p>Try fewer filters, or tap + to add.</p></div>`}
+function list(l){return l.length?`<div class="list">${l.map(s=>`<div class="li" role="button" tabindex="0" data-s="${s.uid}"><time>${s.time}</time><span><b>${esc(s.no)}  ${esc(s.title)}</b><small>${esc(s.set||(s.ie==='INT'?'Inside':'Outside'))}</small></span><span class="lr"><a class="icb dirb" href="${esc(sceneMaps(s))}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.set||day(s.day).loc)}" onclick="event.stopPropagation()">${ic('pin',16)}</a><span class="dot ${s.status}"></span></span></div>`).join('')}</div>`:`<div class="done"><div class="display">Nothing here</div><p>Try fewer filters, or add a scene.</p></div>`}
 
 function castV(){const d=day(st.day),C=2*Math.PI*41;
  return `${header()}${dayLine()}<div class="shead" style="margin-top:4px"><h1 class="title">Cast</h1><button class="plus" id="addC" aria-label="Add cast">${ic('plus')}</button></div>
@@ -639,12 +720,12 @@ function plan(){const[y,m]=st.month.split('-').map(Number),first=new Date(y,m-1,
  for(let k=1;k<=n;k++){const iso=st.month+'-'+String(k).padStart(2,'0');cells+=`<button class="md ${dayByDate(iso)?'sd':''} ${st.cal===iso?'sel':''}" data-cal="${iso}"><span>${k}</span></button>`}
  const sel=dayByDate(st.cal),l=sel?scenesOf(sel.id):[];
  return `${header()}<div class="mhead"><h1 class="title">${first.toLocaleDateString('en-GB',{month:'long'})}</h1><div class="hd-r"><button class="icb" id="mPrev" aria-label="Previous month">${ic('left',18)}</button><button class="icb" id="mNext" aria-label="Next month">${ic('chev',18)}</button></div></div><div class="mgrid">${'MTWTFSS'.split('').map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div>
- <div class="sec"><h2>${fd(st.cal,{weekday:'long',day:'numeric',month:'short'})}</h2>${sel?`<button id="openDay">Open day</button>`:`<button id="newDay">Add shoot day</button>`}</div>
+ <a class="chip" href="#mydays" style="margin-top:14px">${ic('calendar',16)}All my days across projects</a><div class="sec"><h2>${fd(st.cal,{weekday:'long',day:'numeric',month:'short'})}</h2>${sel?`<button id="openDay">Open day</button>`:`<button id="newDay">Add shoot day</button>`}</div>
  ${sel?(l.length?`<div class="agenda">${l.map(s=>`<button class="ag press" data-s="${s.uid}"><span class="bar ${s.status}"></span><span><b>${esc(s.title)}</b><small>Sc ${esc(s.no)}, ${esc(s.set||sel.loc)}</small></span><time>${s.time}<br><small>${s.dur||60} min</small></time></button>`).join('')}</div>`:`<div class="eyebrow">No scenes on this day yet.</div>`):`<div class="eyebrow">No shoot on this day.</div>`}`}
 
 /* ----- Projects: switcher + My days across projects ----- */
 function projectSheet(){open(`${sheetHead('Projects',`<button class="plus" id="addP" aria-label="New project">${ic('plus')}</button>`)}<div style="margin-top:10px">${ALL.projects.map(p=>`<button class="opt" data-p="${p.id}"><span class="pdot" style="background:${p.color}">${ic('clap',16)}</span><span><b style="display:block">${esc(p.name)}</b><small style="color:var(--mute)">${p.days.length} shoot day${p.days.length===1?'':'s'}, ${p.cast.length} cast</small></span><span class="ck ${p.id===D.id?'on':''}">${p.id===D.id?ic('check',14):''}</span></button>`).join('')}</div>
- <button class="gb" style="width:100%;margin-top:14px" id="myd">${ic('calendar',18)}My days across projects</button>`);
+ <button class="gb" style="width:100%;margin-top:14px" id="myd">${ic('users',18)}My profile and calendar</button>`);
  $$('#sb [data-p]').forEach(b=>b.onclick=()=>{switchTo(b.dataset.p);close();location.hash='today';render();say(`Switched to ${D.name}`)});
  $('#myd').onclick=()=>{close();location.hash='mydays'};$('#addP').onclick=projectForm}
 function projectForm(){const cols=['#e3f853','#8fb4ff','#f4a6c8','#f6e27f','#9ad0c2'];let col=cols[2];
@@ -654,13 +735,19 @@ function projectForm(){const cols=['#e3f853','#8fb4ff','#f4a6c8','#f6e27f','#9ad
   fm.onsubmit=e=>{e.preventDefault();const v=fm.elements,name=v.name.value.trim();if(!name||!v.date.value||!v.loc.value.trim()||!v.call.value){$('#er').textContent='Add a name, the first day, a location and the general call.';return}
    const pid=uid(),did=uid();ALL.projects.push({id:pid,name,color:col,cast:[],scenes:[],notes:[{t:'h1',x:name+' notebook'}],dayNotes:{},days:[{id:did,date:v.date.value,loc:v.loc.value.trim(),call:v.call.value,calls:{}}]});switchTo(pid,did);close();location.hash='today';render();say(`${name} created`)}};
  draw()}
-function mydays(){const rows=ALL.projects.flatMap(p=>p.days.map(d=>({p,d}))).sort((a,b)=>a.d.date.localeCompare(b.d.date));let last='';
- return `${header()}<h1 class="title">My days</h1><div class="eyebrow" style="margin-top:8px">Every shoot day across ${ALL.projects.length} projects</div><div class="mylist">${rows.map(({p,d})=>{const mo=d.date.slice(0,7),hd=mo!==last?`<div class="mymo">${dt(d.date).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</div>`:'';last=mo;const n=[...p.days].sort((a,b)=>a.date.localeCompare(b.date)).findIndex(x=>x.id===d.id)+1;
- return hd+`<button class="myd press" data-pj="${p.id}" data-dy="${d.id}"><span class="mydate"><b>${dt(d.date).getDate()}</b><small>${dt(d.date).toLocaleDateString('en-GB',{weekday:'short'})}</small></span><span class="mybar" style="background:${p.color}"></span><span><b>${esc(p.name)}, day ${n}</b><small>${esc(d.loc)}</small></span><time>${d.call}</time></button>`}).join('')}</div>`}
-
+function mydays(){const me=ALL.me||(ALL.me={name:'Eric',role:'Assistant director'});const rows=ALL.projects.flatMap(p=>p.days.map(d=>({p,d}))).sort((a,b)=>a.d.date.localeCompare(b.d.date));let last='';
+ const shot=ALL.projects.reduce((a,p)=>a+p.scenes.filter(x=>x.status==='shot').length,0);
+ return `${header()}<div class="prof"><span class="av" style="width:64px;height:64px;font-size:24px;background:var(--lime)">${esc(me.name[0]||'?')}</span><div style="flex:1"><h1 class="title" style="font-size:36px">${esc(me.name)}</h1><span class="eyebrow">${esc(me.role)}</span></div><button class="icb" id="editMe" aria-label="Edit profile">${ic('pen',18)}</button></div>
+ <div class="stats3"><div><b>${ALL.projects.length}</b><small>projects</small></div><div><b>${rows.length}</b><small>shoot days</small></div><div><b>${shot}</b><small>scenes shot</small></div></div>
+ <div class="sec"><h2>My calendar</h2><small>every project</small></div><div class="mylist" style="margin-top:0">${rows.map(({p,d})=>{const mo=d.date.slice(0,7),hd=mo!==last?`<div class="mymo">${dt(d.date).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</div>`:'';last=mo;const n=[...p.days].sort((a,b)=>a.date.localeCompare(b.date)).findIndex(x=>x.id===d.id)+1;
+ return hd+`<button class="myd press" data-pj="${p.id}" data-dy="${d.id}"><span class="mydate"><b>${dt(d.date).getDate()}</b><small>${dt(d.date).toLocaleDateString('en-GB',{weekday:'short'})}</small></span><span class="mybar" style="background:${p.color}"></span><span><b>${esc(p.name)}, day ${n}</b><small>${esc(d.loc)}${(d.status||'on')!=='on'?', '+dayStatus(d):''}</small></span><time>${d.call}</time></button>`}).join('')}</div>
+ <div class="sec"><h2>Settings</h2></div><div class="setl"><button id="replayIntro">${ic('sparkles',18)}Replay the intro${ic('chev',16)}</button><button id="resetAll">${ic('reset',18)}Reset sample data${ic('chev',16)}</button></div>
+ <p class="credit">Clapboard, a test build for Pauly Jr</p>`}
+function meForm(){const me=ALL.me;open(`${sheetHead('Edit profile')}<form class="form" id="mef"><label class="fld"><span>Name</span><input name="name" value="${esc(me.name)}"></label><label class="fld"><span>Role</span><input name="role" value="${esc(me.role)}" placeholder="2nd AD"></label><button class="lb">Save</button></form>`);
+ $('#mef').onsubmit=e=>{e.preventDefault();const n=e.target.elements.name.value.trim();if(n)me.name=n;me.role=e.target.elements.role.value.trim();save();close();render(false)}}
 function callsheet(){const d=day(st.day),l=scenesOf(st.day),calls=Object.entries(d.calls).sort((a,b)=>a[1].localeCompare(b[1]));
  return `<div class="shd"><button class="back" onclick="goBack()">${ic('left')}Back</button><div class="hd-r"><button class="icb" id="prt" aria-label="Print">${ic('doc',18)}</button><button class="chip lime" id="csShare">${ic('share',16)}Share</button></div></div>
- <div class="cs-hero"><div class="eyebrow">${esc(D.name)}, day ${dayNo(st.day)} of ${D.days.length}</div><div class="eyebrow" style="color:var(--ink);margin-top:4px">${fd(d.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+ <div class="cs-hero"><div class="eyebrow" style="display:flex;justify-content:space-between;align-items:center"><span>${esc(D.name)}, day ${dayNo(st.day)} of ${D.days.length}</span>${dPill(d)}</div><div class="eyebrow" style="color:var(--ink);margin-top:4px">${fd(d.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
  <div class="eyebrow" style="margin-top:18px">General call</div><h1 class="display">${esc(d.call)}</h1>${locLink(d)}</div>${mapBox(d)}
  <div class="cs-sec">Cast</div>${calls.length?calls.map(([id,t])=>`<button class="csr" data-c="${id}"><time>${t}</time><span><b>${esc(cast(id).name)}</b><small>as ${esc(cast(id).role)}</small></span>${av(cast(id),30)}</button>`).join(''):'<p class="eyebrow">No cast called.</p>'}
  <div class="cs-sec">Scenes</div>${l.length?l.map(s=>`<button class="csr" data-s="${s.uid}"><time>${s.time}</time><span><b>Sc ${esc(s.no)}, ${esc(s.title)}</b><small>${s.ie==='INT'?'Inside':'Outside'}, ${esc(s.set||d.loc)}</small></span><span class="dot ${s.status}"></span></button>`).join(''):'<p class="eyebrow">No scenes added.</p>'}
@@ -668,13 +755,20 @@ function callsheet(){const d=day(st.day),l=scenesOf(st.day),calls=Object.entries
 function sheetText(){const d=day(st.day),l=scenesOf(st.day),calls=Object.entries(d.calls).sort((a,b)=>a[1].localeCompare(b[1]));
  return `*${D.name}, day ${dayNo(st.day)}*\n${fd(d.date,{weekday:'long',day:'numeric',month:'long'})}\n${d.loc}\nGeneral call ${d.call}\n\n*Cast*\n${calls.map(([id,t])=>`${t}  ${cast(id).name} (${cast(id).role})`).join('\n')}\n\n*Scenes*\n${l.map(s=>`${s.time}  Sc ${s.no}  ${s.title}`).join('\n')}`}
 
+const SLIDES=[['Your day at a glance','The general call, what is rolling now and what comes next, the moment you open the app.','a1'],['Swipe through scenes','Swipe left and right to move between scenes. Tap one to mark it shot or push it.','a2'],['Everyone gets their own call','Send one link per person on WhatsApp. They see their call first and confirm in a tap.','a3'],['Ask or add in plain words','"Scenes today with @Nivin" or "add cast Anya at 14:00". No forms needed.','a4']];
+const ANIM={a1:`<div class="m-call">06:30</div><div class="m-sub">Fort Kochi jetty</div><div class="m-now"><i></i>Now rolling, Sc 21</div>`,
+ a2:`<div class="m-track"><div class="m-card"><b>14</b><span>Shot</span></div><div class="m-card"><b>15</b><span>Shot</span></div><div class="m-card"><b>21</b><span>To shoot</span></div><div class="m-card"><b>22</b><span>To shoot</span></div></div><div class="m-finger"></div>`,
+ a3:`<div class="m-link">${ic('chat',15)}Monsoon Ferry, your day</div><div class="m-phone"><small>Nivin, your call</small><b>06:45</b><span class="m-conf">${ic('check',13)}Confirm</span></div>`,
+ a4:`<div class="m-bubble"><span class="m-type">Scenes today with @Nivin</span></div><div class="m-res"><b>Tea at the jetty stall</b><span>11:30</span></div><div class="m-res r2"><b>Rain stops the ferry</b><span>16:00</span></div>`};
+function intro(i=0){const[t,p,a]=SLIDES[i];open(`<div class="intro"><div class="stagey ${a}">${ANIM[a]}</div><div class="idots">${SLIDES.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><h2>${t}</h2><p class="sub2">${p}</p><div class="two" style="margin-top:20px"><button class="gb" id="iSkip">${i?'Back':'Skip'}</button><button class="lb" id="iNext">${i<3?'Next':'Get started'}</button></div></div>`);
+ $('#iNext').onclick=()=>{if(i<3)intro(i+1);else{seenIntro();close()}};$('#iSkip').onclick=()=>{if(i)intro(i-1);else{seenIntro();close()}}}
 function sharedV(){let x;try{x=b64d(location.hash.slice(4))}catch(e){return `<div class="done"><div class="display">This link could not be read</div><p>Ask the AD to send it again.</p><a class="lb" href="#today" style="margin-top:16px">Open Clapboard</a></div>`}
  const me=x.cast.find(c=>c.me),d=x.d,mine=me?x.sc.filter(s=>s.c.includes(me.n)):[],byT=(a,b)=>(a.t||'99').localeCompare(b.t||'99');
  const row=s=>`<div class="csr"><time>${esc(s.t)}</time><span><b>Sc ${esc(s.no)}, ${esc(s.x)}</b><small>${s.ie==='INT'?'Inside':'Outside'}, ${esc(s.set||d.loc)}</small></span><span></span></div>`;
  return `<div class="top"><div class="brand"><span class="mk" style="background:${esc(x.col)}">${ic('clap')}</span><span class="bt"><small>Clapboard</small><b>${esc(x.p)}</b></span></div><button class="icb" id="prt" aria-label="Print">${ic('doc',18)}</button></div>
  <div class="eyebrow">Day ${x.n} of ${x.of}, ${fd(d.date,{weekday:'long',day:'numeric',month:'long'})}</div>
  ${me?`<div class="eyebrow" style="margin-top:20px;color:var(--ink)">${esc(me.n)}, your call</div><h1 class="display call">${esc(me.t)}</h1><div class="eyebrow">General call ${esc(d.call)}</div>`:`<div class="eyebrow" style="margin-top:20px">General call</div><h1 class="display call">${esc(d.call)}</h1>`}
- ${locLink(d)}
+ ${d.status==='delayed'?`<div class="late">Running ${d.delay} min late. Expect calls ${d.delay} min later.</div>`:d.status==='cancelled'?`<div class="late bad">This shoot day is cancelled</div>`:''}${locLink(d)}
  ${me?`<div class="two" style="margin-top:22px"><button class="lb" id="conf">${ic('check',18)}Confirm</button><a class="gb" target="_blank" rel="noopener" href="${esc(gcalUrl(x,me))}">${ic('calendar',18)}Add to calendar</a></div>${me.note?`<div class="pnote">${ic('lock',16)}<span><b>Note for you</b>${esc(me.note)}</span></div>`:''}<div class="cs-sec">Your scenes</div>${mine.sort(byT).map(row).join('')||'<p class="eyebrow">No scenes listed for you.</p>'}`:''}
  ${mapBox(d)}
  <div class="cs-sec">Cast</div>${x.cast.sort(byT).map(c=>`<div class="csr ${c.me?'meRow':''}"><time>${esc(c.t)}</time><span><b>${esc(c.n)}</b><small>as ${esc(c.r)}</small></span><span></span></div>`).join('')}
@@ -731,7 +825,7 @@ function render(animate=true){if(!day(st.day))st.day=sortedDays()[0].id;const r=
  $('.composer')?.remove();$('.atp')?.remove();
  $$('#view [data-s]').forEach(e=>e.onclick=()=>sceneSheet(e.dataset.s));$$('#view [data-c]').forEach(e=>e.onclick=()=>castSheet(e.dataset.c));
  const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
- on('dayBtn',daySheet);on('projBtn',projectSheet);on('shareBtn',shareSheet);on('addFirst',()=>sceneForm());on('pasteFirst',pasteSheet);on('shareFirst',shareSheet);on('pasteS',pasteSheet);on('openDecided',decidedSheet);$$('[data-det]').forEach(b=>b.onclick=e=>{e.stopPropagation();sceneSheet(b.dataset.det)});on('csShare',shareSheet);on('prt',()=>{try{window.print()}catch(e){say('Printing is blocked here')}});
+ on('dayBtn',daySheet);on('projBtn',projectSheet);on('shareBtn',shareSheet);on('addFirst',()=>sceneForm());on('pasteFirst',pasteSheet);on('shareFirst',shareSheet);on('pasteS',pasteSheet);on('openDecided',decidedSheet);on('editMe',meForm);on('replayIntro',()=>intro(0));on('resetAll',()=>{ALL=fresh();D=ALL.projects[0];setDemo();st.day=D.days[0].id;st.chat=[];st.ci=0;save();location.hash='today';render();say('Sample data restored')});$$('[data-det]').forEach(b=>b.onclick=e=>{e.stopPropagation();sceneSheet(b.dataset.det)});on('csShare',shareSheet);on('prt',()=>{try{window.print()}catch(e){say('Printing is blocked here')}});
  on('restorePushed',()=>{filtered().forEach(x=>{if(x.status==='pushed')x.status='pending'});save();render(false);say('Pushed scenes are back on the deck')});bindBack();
  on('conf',()=>{try{localStorage.setItem('clapboard:conf:'+location.hash.slice(-24),'1')}catch(e){}$('#conf').innerHTML=ic('check',18)+'Confirmed';$('#conf').classList.add('done');say('Confirmed. With live sync on, the AD sees this instantly.')});on('addS',()=>sceneForm());on('addC',()=>castForm());
  const sg=$('#segs');if(sg)requestAnimationFrame(()=>requestAnimationFrame(()=>sg.classList.add('go')));
@@ -742,16 +836,11 @@ function render(animate=true){if(!day(st.day))st.day=sortedDays()[0].id;const r=
  if(r==='plan'){const mv=k=>{const[y,m]=st.month.split('-').map(Number),d=new Date(y,m-1+k,1);st.month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');render(false)};on('mPrev',()=>mv(-1));on('mNext',()=>mv(1));$$('[data-cal]').forEach(b=>b.onclick=()=>{st.cal=b.dataset.cal;render(false)});on('openDay',()=>{st.day=dayByDate(st.cal).id;location.hash='today'});on('newDay',()=>{dayForm();setTimeout(()=>{const i=$('#df [name=date]');if(i)i.value=st.cal},0)})}
  if(r==='callsheet')on('cpy',()=>copyText(sheetText(),'Call sheet copied'));
  if(r==='notes')drawNotes();if(r==='ask')bindAsk()}
-function bindDeck(){const top=$('#deck')?.lastElementChild;if(!top)return;
- const fly=dir=>{top.style.transform=`translate(${dir*520}px,-40px) rotate(${dir*26}deg)`;top.style.opacity=0;const u=top.dataset.id;st.undo.push(u);setTimeout(()=>setSt(u,dir>0?'shot':'pushed'),260)};
- let x0=null,dx=0,mv=false;const reset=()=>{top.classList.remove('drag');top.style.transform='';top.querySelectorAll('.stamp').forEach(x=>x.style.opacity=0);x0=null;dx=0};
- top.onpointerdown=e=>{if(e.target.closest('.det'))return;x0=e.clientX;dx=0;mv=false;top.classList.add('drag')};
- top.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>10){mv=true;if(!top.hasPointerCapture(e.pointerId))top.setPointerCapture(e.pointerId)}if(!mv)return;top.style.transform=`translateX(${dx}px) rotate(${dx/16}deg)`;top.querySelector('.y').style.opacity=Math.min(1,Math.max(0,dx/90));top.querySelector('.x').style.opacity=Math.min(1,Math.max(0,-dx/90))};
- top.onpointerup=()=>{if(x0===null)return;if(mv&&Math.abs(dx)>90){top.classList.remove('drag');fly(Math.sign(dx));x0=null}else reset()};
- top.onpointercancel=reset;
- top.onclick=e=>{if(mv){mv=false;return}sceneSheet(top.dataset.id)};
- $('#yes').onclick=()=>fly(1);$('#no').onclick=()=>fly(-1);
- $('#un').onclick=()=>{const u=st.undo.pop();if(!u||!scene(u))return;scene(u).status='pending';save();render(false)}}
+function bindDeck(){const car=$('#car');if(!car)return;const cards=[...car.children],idx=$('#cIdx'),w=()=>cards[0].offsetWidth+12;
+ st.ci=Math.min(st.ci||0,cards.length-1);car.scrollLeft=st.ci*w();
+ car.onscroll=()=>{const i=Math.round(car.scrollLeft/w());if(i!==st.ci){st.ci=i;idx.textContent=`${i+1} of ${cards.length}`}};
+ const go=k=>car.scrollTo({left:Math.max(0,Math.min(cards.length-1,st.ci+k))*w(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ $('#cPrev').onclick=()=>go(-1);$('#cNext').onclick=()=>go(1)}
 function bindAsk(){const dv=$('#device');
  dv.insertAdjacentHTML('beforeend',`<div class="atp" id="atp" hidden></div><form class="composer" id="cf"><input id="ci" placeholder="Ask, or add a scene, cast or project" autocomplete="off" aria-label="Ask"><button aria-label="Send">${ic('arrowup')}</button></form>`);
  const f=$('#cf'),i=$('#ci'),p=$('#atp');
@@ -763,6 +852,7 @@ function bindAsk(){const dv=$('#device');
  const sb=$('#shareBtn');if(sb)sb.onclick=shareSheet;if(st.chat.length){const sc=$('#scroll');sc.scrollTop=sc.scrollHeight}}
 addEventListener('hashchange',()=>{st.nav=(st.nav||0)+1;close();$('#scroll').scrollTop=0;render()});
 render();
+if(route()!=='shared'&&!introSeen())setTimeout(()=>intro(0),500);
 
 /* A collaborator acting live (simulated) */
 setTimeout(()=>{if(D.id!=='p1'||route()==='shared')return;const s=D.scenes.find(x=>x.day===DEMO&&x.no==='21');if(s&&s.status==='pending')setSt(s.uid,'shot',PEOPLE[1])},12000);
