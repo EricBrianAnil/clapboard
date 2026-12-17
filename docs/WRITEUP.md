@@ -62,6 +62,17 @@ Global tools have already solved the personal, trackable call sheet over email a
 | Projects as a layer above days | ADs and crew often work on more than one film. My days lists every call across projects |
 | 24-hour times | "6:30" and "18:30" must never be confused on a call sheet |
 
+## How statuses change
+
+Every status is set by a tap, or derived from other statuses; nothing changes on its own.
+
+| Level | States | How it changes | Where it shows |
+| --- | --- | --- | --- |
+| Scene | To shoot, Shot, Pushed | Tap the scene card, then Shot, To shoot or Push. Reversible any time | Card pill and border, Today progress bar, scene list dot |
+| Person on the day | Not arrived, Arrived (On time or Late by X min), Wrapped | Open the person, then Arrived or Wrapped; the time stamps now and can be edited. Late is arrival minus call time, over 5 min | Today "On call" ring and label, "3 of 5 on set", Cast grid |
+| Shoot day | On time, Delayed by 15 to 90 min, Wrapped, Cancelled | Shoot day sheet. Moving a day to a new date asks for a reason. Every change goes into the day log | Pill next to the day, "running late" line on Today, My days, call sheet, share links |
+| Project | On target, At risk | Derived: At risk when any day is delayed or cancelled, or more than one scene is pushed | Project switcher |
+
 ## Code map (Clapboard)
 
 `public/clapboard/index.html` is one self-contained file. Its script is split into labelled sections:
