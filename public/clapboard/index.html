@@ -145,7 +145,7 @@ a.icb{text-decoration:none}.icb.wab{background:rgba(37,211,102,.16);color:#25d36
 .abtn{height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;border:1px solid var(--line2);color:var(--ink);transition:transform .25s var(--spring)}
 .abtn:active{transform:scale(.96)}.abtn.lime{background:var(--lime);color:var(--on);border-color:var(--lime)}
 .flabel{font-size:12px;font-weight:600;color:var(--dim);margin:0 0 8px 2px}
-.deck .card .n{font-size:88px;margin-top:12px}
+.deck .card .n{font-size:84px;margin-top:10px}
 .deck .card h3,.deck .card .meta,.deck .card time,.deck .card .n{flex-shrink:0}
 .deck .card h3.long{-webkit-line-clamp:3;margin-top:10px}
 .deck .card .meta{margin-top:12px}
@@ -211,6 +211,21 @@ a.dlink{display:inline-flex;align-items:center;gap:2px;color:var(--lime);font-we
 .row .r{display:flex;align-items:center}
 a.icb{display:grid;place-items:center;vertical-align:middle}
 .icb.wab svg.ic{transform:translate(.5px,-.5px)}
+.deck .card{cursor:pointer}
+.deck .card.shot{box-shadow:inset 0 0 0 1.5px rgba(54,217,138,.45),0 30px 60px -28px rgba(0,0,0,.9)}.deck .card.pushed{box-shadow:inset 0 0 0 1.5px rgba(245,197,66,.45),0 30px 60px -28px rgba(0,0,0,.9)}
+.deck .card .ctop{flex-shrink:0}.deck .card .foot{padding-top:12px}
+.deck .card.bump{animation:bump .36s var(--ease)}@keyframes bump{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.deck:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:32px}
+.dcount{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:30px}
+.dcount b{font-weight:700;font-size:15px}.dcount span{color:var(--mute);font-size:13px}
+.deck{height:372px!important;margin-top:14px}
+.deck .card{padding:22px}
+.deck .card.shot{box-shadow:inset 0 0 0 1.5px rgba(54,217,138,.45),0 30px 60px -28px rgba(0,0,0,.9)}.deck .card.pushed{box-shadow:inset 0 0 0 1.5px rgba(245,197,66,.45),0 30px 60px -28px rgba(0,0,0,.9)}
+.deck .card .ctop,.deck .card .cloc{flex-shrink:0}
+a.cloc{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--mute);font-size:14px;text-decoration:none;min-width:0}
+a.cloc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}a.cloc svg.ic{flex:none;color:var(--lime)}a.cloc svg.ic:last-child{color:var(--dim)}
+.dpos{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:20px}
+.dpos b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--cream)}.dpos span{color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
@@ -700,11 +715,12 @@ function scenesV(){const f=st.f,l=filtered(),c=(k,v,t)=>`<button class="chip ${f
  <div class="chips"><button class="chip ${f.cast.length?'on':''}" id="castF">${ic('users',16)}${f.cast.length?f.cast.map(id=>esc(cast(id).name)).join(', '):'Cast'}</button>${c('ie','INT','Inside')}${c('ie','EXT','Outside')}${c('dn','Night','Night')}${st.mode==='list'?c('status','shot','Shot')+c('status','pushed','Pushed'):''}</div>
  ${st.mode==='deck'?deck(l):list(l)}`}
 function deck(l){if(!l.length)return `<div class="done"><div class="display">No scenes yet</div><p>Add one, or paste the day's list above.</p></div>`;
- const i=Math.min(st.ci||0,l.length-1),sh=l.filter(s=>s.status==='shot').length,pu=l.filter(s=>s.status==='pushed').length;
- return `<div class="car" id="car">${l.map(s=>`<div class="ccard ${s.status}" role="button" tabindex="0" data-s="${s.uid}"><div class="ctop"><time>${s.time} to ${addM(s.time,s.dur||60)}</time>${stp(s)}</div><div class="n">${esc(s.no)}</div><h3 class="${s.title.length>60?'long':''}">${esc(s.title)}</h3>
- <div class="meta"><span class="pill">${s.ie==='INT'?'Inside':'Outside'}</span>${s.set?`<span class="pill">${esc(s.set)}</span>`:''}<span class="pill">${s.dn}</span></div><div class="foot">${avs(s.cast,36)}<span class="tapk">Tap to mark${ic('chev',14)}</span></div></div>`).join('')}</div>
- <div class="cnav"><button class="icb" id="cPrev" aria-label="Previous scene">${ic('left',18)}</button><span id="cIdx">${i+1} of ${l.length}</span><button class="icb" id="cNext" aria-label="Next scene">${ic('chev',18)}</button></div>
- <div class="count">${sh} shot, ${pu} pushed, ${l.length-sh-pu} to shoot</div>`}
+ const i=st.ci=Math.min(st.ci||0,l.length-1),sh=l.filter(s=>s.status==='shot').length,pu=l.filter(s=>s.status==='pushed').length,dd=day(st.day);
+ return `<div class="deck" id="deck">${l.slice(i,i+3).reverse().map((s,j,a)=>{const k=a.length-1-j;return `<div class="card ${s.status}" data-id="${s.uid}" style="transform:translateY(${k*14}px) scale(${1-k*.05});opacity:${1-k*.3};z-index:${9-k}">
+ <div class="ctop"><time>${s.time} to ${addM(s.time,s.dur||60)}</time>${stp(s)}</div><div class="n">${esc(s.no)}</div><h3 class="${s.title.length>60?'long':''}">${esc(s.title)}</h3>
+ <a class="cloc" href="${esc(sceneMaps(s))}" target="_blank" rel="noopener">${ic('pin',16)}<span>${esc(s.set?s.set+', '+dd.loc:dd.loc)}</span>${ic('chev',14)}</a>
+ <div class="meta"><span class="pill">${s.ie==='INT'?'Inside':'Outside'}</span><span class="pill">${s.dn}</span><span class="pill">${s.dur||60} min</span></div><div class="foot">${avs(s.cast,38)}<span class="tapk">Tap for details${ic('chev',14)}</span></div></div>`}).join('')}</div>
+ <div class="dpos"><b>Scene ${i+1} of ${l.length}</b><span>${sh} shot, ${pu} pushed, ${l.length-sh-pu} to shoot</span></div>`}
 const decidedList=l=>`<div class="list">${l.filter(s=>s.status!=='pending').map(s=>`<div class="li dl"><time>${s.time}</time><span><b>${esc(s.no)}  ${esc(s.title)}</b><small><span class="dot ${s.status}" style="display:inline-block;margin-right:6px"></span>${s.status==='shot'?'Shot':'Pushed'}</small></span><button class="chip" data-back="${s.uid}">${ic('undo',14)}Bring back</button></div>`).join('')}</div>`;
 function decidedSheet(){const l=filtered();open(`${sheetHead('Decided scenes')}<p class="sub2">Bring a scene back to the deck if it was marked by mistake or needs a reshoot.</p>${decidedList(l)}`);bindBack()}
 function bindBack(){$$('[data-back]').forEach(b=>b.onclick=()=>{const x=scene(b.dataset.back);x.status='pending';save();close();render(false);say(`Sc ${x.no} is back on the deck`)})}
@@ -836,11 +852,16 @@ function render(animate=true){if(!day(st.day))st.day=sortedDays()[0].id;const r=
  if(r==='plan'){const mv=k=>{const[y,m]=st.month.split('-').map(Number),d=new Date(y,m-1+k,1);st.month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');render(false)};on('mPrev',()=>mv(-1));on('mNext',()=>mv(1));$$('[data-cal]').forEach(b=>b.onclick=()=>{st.cal=b.dataset.cal;render(false)});on('openDay',()=>{st.day=dayByDate(st.cal).id;location.hash='today'});on('newDay',()=>{dayForm();setTimeout(()=>{const i=$('#df [name=date]');if(i)i.value=st.cal},0)})}
  if(r==='callsheet')on('cpy',()=>copyText(sheetText(),'Call sheet copied'));
  if(r==='notes')drawNotes();if(r==='ask')bindAsk()}
-function bindDeck(){const car=$('#car');if(!car)return;const cards=[...car.children],idx=$('#cIdx'),w=()=>cards[0].offsetWidth+12;
- st.ci=Math.min(st.ci||0,cards.length-1);car.scrollLeft=st.ci*w();
- car.onscroll=()=>{const i=Math.round(car.scrollLeft/w());if(i!==st.ci){st.ci=i;idx.textContent=`${i+1} of ${cards.length}`}};
- const go=k=>car.scrollTo({left:Math.max(0,Math.min(cards.length-1,st.ci+k))*w(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- $('#cPrev').onclick=()=>go(-1);$('#cNext').onclick=()=>go(1)}
+function bindDeck(){const deckEl=$('#deck');if(!deckEl)return;const top=deckEl.lastElementChild,n=filtered().length;if(!top)return;
+ let x0=null,dx=0,mv=false;const back=()=>{top.classList.remove('drag');top.style.transform='';x0=null;dx=0};
+ const fly=dir=>{const ni=st.ci+(dir<0?1:-1);if(ni<0||ni>=n){top.classList.remove('drag');top.style.transform=`translateX(${dir*24}px)`;setTimeout(()=>{top.style.transform=''},180);say(ni<0?'This is the first scene':'That was the last scene');x0=null;return}
+  top.classList.remove('drag');top.style.transform=`translate(${dir*520}px,-30px) rotate(${dir*22}deg)`;top.style.opacity=0;x0=null;setTimeout(()=>{st.ci=ni;render(false)},220)};
+ top.onpointerdown=e=>{if(e.target.closest('a'))return;x0=e.clientX;dx=0;mv=false;top.classList.add('drag')};
+ top.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>10){mv=true;if(!top.hasPointerCapture(e.pointerId))top.setPointerCapture(e.pointerId)}if(mv)top.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+ top.onpointerup=()=>{if(x0===null)return;if(mv&&Math.abs(dx)>80)fly(Math.sign(dx));else back()};
+ top.onpointercancel=back;
+ top.onclick=e=>{if(e.target.closest('a'))return;if(mv){mv=false;return}sceneSheet(top.dataset.id)};
+ deckEl.tabIndex=0;deckEl.setAttribute('aria-label','Scenes, use left and right arrows to move');deckEl.onkeydown=e=>{if(e.key==='ArrowRight')fly(-1);if(e.key==='ArrowLeft')fly(1);if(e.key==='Enter')sceneSheet(top.dataset.id)}}
 function bindAsk(){const dv=$('#device');
  dv.insertAdjacentHTML('beforeend',`<div class="atp" id="atp" hidden></div><form class="composer" id="cf"><input id="ci" placeholder="Ask, or add a scene, cast or project" autocomplete="off" aria-label="Ask"><button aria-label="Send">${ic('arrowup')}</button></form>`);
  const f=$('#cf'),i=$('#ci'),p=$('#atp');
