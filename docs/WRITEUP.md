@@ -38,7 +38,7 @@ Global tools have already solved the personal, trackable call sheet over email a
 | What | Seen in | In Clapboard |
 | --- | --- | --- |
 | Personal sheet with my call time first | StudioBinder, SetHero, Filmlet, Setso | Yes: per-person link opens "your call" first |
-| Confirm in one tap | StudioBinder, SetHero | Yes on the receiver's side; the AD seeing it needs a backend |
+| Confirm in one tap | StudioBinder, SetHero | Yes: the reply reaches the AD live through a Supabase POC table |
 | Map link, parking, hospital | StudioBinder, myShoot | Directions link and a map card that opens Google Maps; parking and hospital next |
 | Private note per person | StudioBinder | Yes, shown only in that person's link |
 | Several projects in one app | myShoot | Yes: project switcher and My days across projects |
@@ -88,6 +88,14 @@ Every status is set by a tap, or derived from other statuses; nothing changes on
 8. Router
 
 The shared view is driven by the `#cs=` link, a base64-encoded JSON payload.
+
+## AI tools and time
+
+- **Claude:** helped with the market scan and stakeholder workflows, wrote the requirement doc, scaffolded the base app, parser, serverless function and tests, built the Clapboard prototype, and took the screenshots used to check each screen.
+- **Figma:** my own flow sketches before any code.
+- **Set by hand, from my own experience:** the scene swipe. It is an interaction that has helped me before, so I set it by hand: a swipe moves between scenes, and a tap opens the scene to mark it. The calendar, the Granola-style notes and the per-person sharing also came from my own project management experience.
+
+Roughly 5 to 6 hours in total, across research, Figma flows, building with Claude and deployment. Repository: [github.com/zooperic/clapboard](https://github.com/zooperic/clapboard).
 
 ## What I cut
 

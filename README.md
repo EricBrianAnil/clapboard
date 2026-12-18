@@ -71,15 +71,11 @@ npm run build
 ```
 
 ## How I used AI tools
-[TODO: fill in honestly before submitting]
-- Claude: planned the flow with me, wrote the requirement doc, scaffolded the React app, parser, serverless function and tests, and took the screenshots.
-- One thing fixed by hand: [TODO]
+- **Claude:** helped with the market scan and stakeholder workflows, wrote the requirement doc, scaffolded the base app, parser, serverless function and tests, built the Clapboard prototype, and took the screenshots used to check each screen.
+- **Figma:** my own flow sketches before any code.
+- **Set by hand, from my own experience:** the scene swipe. It is an interaction that has helped me before, so I set it by hand: a swipe moves between scenes, and a tap opens the scene to mark it. The calendar, the Granola-style notes and the per-person sharing also came from my own project management experience.
 
-## What I cut
-Multiple shoot days, crew departments, weather and nearest hospital, night shoots past midnight, real-time collaboration, sign-in.
+Time spent: roughly 5 to 6 hours, across research, Figma flows, building with Claude and deployment.
 
-## What I'd do next
-- Personal view: open the link with `?me=Anya` to highlight one actor's call time at the top.
-- Reorder and duplicate rows; a "now / next" marker on the shoot day itself.
-- Short links stored in a small KV store, so a sheet can be edited after it is shared.
-- Parse cast lists from text too, not only scenes.
+## What I cut and what's next
+Both are in the write-up: [docs/WRITEUP.md](./docs/WRITEUP.md#what-i-cut). In short, the cuts are a full backend, WhatsApp Business messages, parking, hospital and weather, crew departments, multiple languages and tests for Clapboard. Next comes user interviews with ADs, the Supabase POC grown into the real backend, and WhatsApp delivery with reminders.
