@@ -1,21 +1,29 @@
 # Clapboard
 
-A tiny call sheet app for a single shoot day. Enter the date, location and general call, add scenes and cast, then send one link that opens a clean, phone-first sheet. No sign-in, no database.
+A phone-first call sheet app for film shoots. Set up a shoot day, add scenes and cast, and send one link that opens a clean call sheet on any phone, in time order. No sign-in.
 
-**Live:** [TODO: Vercel URL]
+**Live:** https://clapboard-wine.vercel.app/
+**Repo:** https://github.com/zooperic/clapboard
+**Write-up for reviewers:** [docs/WRITEUP.md](./docs/WRITEUP.md)
+**Requirements and decisions:** [REQUIREMENTS.md](./REQUIREMENTS.md)
 
-Requirements and decisions: [REQUIREMENTS.md](./REQUIREMENTS.md)
+## Two apps, one deployment
 
-**Clapboard:** `/clapboard` on the same deployment. The phone-first product built on this base: projects, shoot days, scenes and cast, a clean call sheet, per-person share links with Confirm and Add to calendar, WhatsApp sharing, print, paste-to-fill, a scene deck, calendar, scoped notes and a rule-based Ask box. One self-contained file: `public/clapboard/index.html`. Write-up: [docs/WRITEUP.md](./docs/WRITEUP.md).
+| Path | What it is |
+| --- | --- |
+| [`/`](https://clapboard-wine.vercel.app/) (redirects to `/clapboard`) | **Clapboard**, the product: projects, shoot days, scenes and cast, a clean call sheet, per-person share links with Confirm and Add to calendar, WhatsApp sharing, print, paste-to-fill, a scene deck, calendar, scoped notes and a rule-based Ask box. One self-contained file: `public/clapboard/index.html`. |
+| [`/basic`](https://clapboard-wine.vercel.app/basic) | **The base app** I built first in React, Vite and TypeScript, with 19 tests and an AI fallback for pasted scene lists. The rest of this README describes it. |
 
-## What it does
+Routing lives in `vercel.json`: a temporary redirect sends `/` to `/clapboard`, and a rewrite serves the base app at `/basic`.
+
+## Base app: what it does
 - Edit the shoot day, scenes and cast on three swipeable panes. Every change is saved in the browser.
 - View the call sheet: a slate card with the general call, then Cast and Scenes, each sorted by time.
 - Share: the whole sheet is compressed into the link, so it opens on any phone without a backend.
 - Print: a plain black-on-white layout with both sections.
 - Fill from text: paste a scene list. A rule-based parser reads it first; if it misses lines, a serverless function asks an AI model.
 
-## How it fits together
+## Base app: how it fits together
 ```
 src/
   types.ts               the CallSheet shape everything uses
@@ -56,7 +64,8 @@ Steps for GitHub, Vercel and the optional Supabase confirmations POC are in [DEP
 ## Run locally
 ```bash
 npm install
-npm run dev      # app at http://localhost:5173 (the /api route needs `npx vercel dev`)
+npm run dev      # base app at http://localhost:5173, Clapboard at http://localhost:5173/clapboard/
+                 # (the /api route needs `npx vercel dev`)
 npm test         # 19 tests
 npm run build
 ```

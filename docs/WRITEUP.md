@@ -2,10 +2,10 @@
 
 Clapboard is a phone-first call sheet: the AD sets up the day, scenes and cast, and every person gets a link that opens their own day, no sign-in.
 
-| Build | Path | What it is |
+| Build | Link | What it is |
 | --- | --- | --- |
-| Clapboard | `/clapboard` | The product: projects, shoot days, scenes, cast, a clean call sheet, per-person share links, print, paste-to-fill, a scene deck, calendar, notes and a plain-language Ask box |
-| Base app | `/` | The first small build in React, Vite and TypeScript, with 19 automated tests and an AI fallback for pasted scene lists |
+| Clapboard | [clapboard-wine.vercel.app](https://clapboard-wine.vercel.app/) | The product: projects, shoot days, scenes, cast, a clean call sheet, per-person share links, print, paste-to-fill, a scene deck, calendar, notes and a plain-language Ask box |
+| Base app | [clapboard-wine.vercel.app/basic](https://clapboard-wine.vercel.app/basic) | The first small build in React, Vite and TypeScript, with 19 automated tests and an AI fallback for pasted scene lists |
 
 Everything saves in the browser. Share links carry the sheet itself, so no database or sign-in is needed.
 

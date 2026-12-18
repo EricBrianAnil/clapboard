@@ -33,9 +33,9 @@ git push -u origin main
 
 1. vercel.com, then Add New, then Project, then Import the `clapboard` repo.
 2. Keep the defaults (`vercel.json` sets Vite, `npm run build` and `dist`). Click Deploy.
-3. Live links:
-   - `https://<project>.vercel.app/clapboard`: Clapboard, the one to submit
-   - `https://<project>.vercel.app/`: the base app
+3. Live links (this deployment: https://clapboard-wine.vercel.app/):
+   - `https://<project>.vercel.app/`: redirects to `/clapboard`, the one to submit
+   - `https://<project>.vercel.app/basic`: the base app
 
 The CLI works too: `npx vercel`, then `npx vercel --prod`.
 
